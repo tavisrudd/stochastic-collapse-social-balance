@@ -1,5 +1,7 @@
 # Stochastic Collapse into Social Isolates in Structural Balance Dynamics
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25539202-blue.svg)](https://doi.org/10.5281/zenodo.25539202) · Originally published 2026-12-22 ([10.5281/zenodo.25539203](https://doi.org/10.5281/zenodo.25539203))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/stochastic-collapse-social-balance/main.pdf) · [TeX source](main.tex) · [Build and verification](#build-and-verification)
@@ -26,6 +28,10 @@ proof exploration, literature research, exact computation, verification,
 and manuscript drafting and revision. The author checked the resulting
 arguments, computations, code, and cited sources, reviewed and edited all
 AI-assisted material, and assumes responsibility for all content.
+
+## Citation
+
+Tavis Rudd, *Stochastic Collapse into Social Isolates in Structural Balance Dynamics*, December 2026. DOI: [10.5281/zenodo.25539202](https://doi.org/10.5281/zenodo.25539202).
 
 ## License
 
