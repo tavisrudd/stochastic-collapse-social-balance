@@ -229,6 +229,14 @@ The following structural extensions and obstructions hold:
 \end{enumerate}
 \end{corollary}
 
+\subsection*{Classical context and related literature}
+
+Structural balance began with Heider's triadic theory of cognitive consistency \cite{Hei46}, which Harary \cite{Har53} and Cartwright and Harary \cite{CH56} formalized through signed graphs and the two-faction structure theorem. Discrete stochastic triad-flip models were analyzed by Antal, Krapivsky, and Redner \cite{AKR05}, who contrasted local triad dynamics (which reach global balance) with constrained triad dynamics (which can trap in jammed configurations); Marvel, Strogatz, and Kleinberg \cite{MSK09} characterized the corresponding discrete energy landscape and its jammed local minima. Continuous-time matrix models of structural balance \cite{KGG, MKKS, CFPB} and related bipartite-consensus flows on signed networks \cite{Alt13} replace discrete sign flips by smooth trajectories, where our deterministic companion \cite{Rud26a} shows that generic symmetric starts converge to global two-faction balance on all $n$ agents. Theorems~\ref{thm:ito-sde-collapse} and~\ref{thm:discrete-bernoulli-collapse} show that multiplicative triad noise alters this outcome even without discrete sign-flip jamming: noise stabilizes the switching-invariant single-triangle isolate states $Z_\tri$ and drives $n - 3$ agents to zero appraisal.
+
+Stabilizing an unstable deterministic equilibrium by multiplicative white noise is a classical theme in stochastic stability \cite{Kha67, Kha12, Arn98}. Arnold, Crauel, and Wihstutz \cite{ACW83} characterized when linear systems admit stabilization by zero-mean multiplicative noise, and Mao \cite{Mao94} developed Lyapunov criteria for stochastic stabilization and destabilization of nonlinear systems. In statistical physics and chemistry, Horsthemke and Lefever \cite{HL84} studied noise-induced transitions in which multiplicative noise creates attractors absent deterministically, while Wong and Zakai \cite{WZ65} proved that smooth, finite-correlation approximations of white noise converge to Stratonovich rather than It\^o SDEs. Proposition~\ref{prop:ito-strat-three-phase} places structural balance directly across this divide: It\^o-projected triad noise produces the three-regime stabilization of $+Z_\tri$ and $-Z_\tri$, whereas the pure Stratonovich SDE—the Wong--Zakai limit of smooth triad fluctuations—shifts the normal Lyapunov exponent by $+\frac{1}{4}\sigma^2$ and keeps $Z_\tri$ unstable at large noise.
+
+On the unit Frobenius sphere $\Sph_n$, the It\^o-projected SDE \eqref{eq:ito-sde} belongs to stochastic analysis on Riemannian manifolds \cite{Hsu02}, and the discrete tangent-space update \eqref{eq:disc-tang} is a retraction-based Riemannian stochastic gradient ascent \cite{Bon13}. In Euclidean optimization, backward error analysis by Barrett and Dherin \cite{BD21} and Smith, Dherin, Barrett, and De \cite{SDBD21} showed that finite-step gradient descent and SGD implicitly penalize squared gradient norms, biasing trajectories toward flatter regions, and Chen, Kunin, Yamamura, and Ganguli \cite{CKYG23} identified stochastic collapse onto symmetry-invariant subnetworks. Proposition~\ref{prop:ito-strat-three-phase}(1) gives an exact, non-asymptotic Riemannian counterpart: because each $V_\tau = \nabla_{\Sph} F_\tau$ is a spherical gradient field, the Stratonovich drift of \eqref{eq:ito-sde} is exact Riemannian gradient ascent on $F_{\mathrm{eff}}(Z) = \frac{1}{3}\tr(Z^3) - \frac{\sigma^2}{4}\sum_\tau \|V_\tau(Z)\|_F^2$, penalizing the sum of squared triad-gradient norms and vanishing identically at $\pm Z_\tri$.
+
 \section{Proofs for the continuous-time It\^o SDE}\label{sec:ito-proofs}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ito-sde-collapse}]
@@ -413,13 +421,31 @@ $4$-cycle $K_4$ ($n = 5$) & $p = 0.2$, $\eta = 1.176$ ($M = 500$ ensemble) & $\L
 
 \input{disclosure.tex}
 
-\begin{thebibliography}{13}
+\begin{thebibliography}{27}
+
+\bibitem{Alt13}
+C.~Altafini, Consensus problems on networks with antagonistic interactions, \emph{IEEE Trans. Automat. Control} \textbf{58} (2013), no.~4, 935--946.
+
+\bibitem{AKR05}
+T.~Antal, P.~L.~Krapivsky, and S.~Redner, Dynamics of social balance on networks, \emph{Phys. Rev. E} \textbf{72} (2005), no.~3, 036121.
 
 \bibitem{Arn98}
 L.~Arnold, \emph{Random Dynamical Systems}, Springer Monographs in Mathematics, Springer, Berlin, 1998.
 
+\bibitem{ACW83}
+L.~Arnold, H.~Crauel, and V.~Wihstutz, Stabilization of linear systems by noise, \emph{SIAM J. Control Optim.} \textbf{21} (1983), no.~3, 451--461.
+
 \bibitem{APW86}
 L.~Arnold, G.~Papanicolaou, and V.~Wihstutz, Asymptotic analysis of the Lyapunov exponent and rotation number of the random oscillator and applications, \emph{SIAM J. Appl. Math.} \textbf{46} (1986), no.~3, 427--450.
+
+\bibitem{BD21}
+D.~G.~T.~Barrett and B.~Dherin, Implicit gradient regularization, in \emph{Proc. 9th International Conference on Learning Representations (ICLR)}, 2021, \texttt{arXiv:2009.11162}.
+
+\bibitem{Bon13}
+S.~Bonnabel, Stochastic gradient descent on Riemannian manifolds, \emph{IEEE Trans. Automat. Control} \textbf{58} (2013), no.~9, 2217--2229.
+
+\bibitem{CH56}
+D.~Cartwright and F.~Harary, Structural balance: a generalization of Heider's theory, \emph{Psychol. Rev.} \textbf{63} (1956), no.~5, 277--293.
 
 \bibitem{CKYG23}
 F.~Chen, D.~Kunin, A.~Yamamura, and S.~Ganguli, Stochastic collapse: how gradient noise attracts SGD dynamics towards simpler subnetworks, \emph{Advances in Neural Information Processing Systems} \textbf{36} (2023), \texttt{arXiv:2306.04251}.
@@ -430,8 +456,20 @@ P.~Cisneros-Velarde, N.~E.~Friedkin, A.~V.~Proskurnikov, and F.~Bullo, Structura
 \bibitem{FK60}
 H.~Furstenberg and H.~Kesten, Products of random matrices, \emph{Ann. Math. Statist.} \textbf{31} (1960), no.~2, 457--469.
 
+\bibitem{Har53}
+F.~Harary, On the notion of balance of a signed graph, \emph{Michigan Math. J.} \textbf{2} (1953--1954), no.~2, 143--146.
+
+\bibitem{Hei46}
+F.~Heider, Attitudes and cognitive organization, \emph{J. Psychol.} \textbf{21} (1946), no.~1, 107--112.
+
 \bibitem{Hor67}
 L.~H\"ormander, Hypoelliptic second order differential equations, \emph{Acta Math.} \textbf{119} (1967), 147--171.
+
+\bibitem{HL84}
+W.~Horsthemke and R.~Lefever, \emph{Noise-Induced Transitions: Theory and Applications in Physics, Chemistry, and Biology}, Springer Series in Synergetics, vol.~15, Springer, Berlin, 1984.
+
+\bibitem{Hsu02}
+E.~P.~Hsu, \emph{Stochastic Analysis on Manifolds}, Graduate Studies in Mathematics, vol.~38, American Mathematical Society, Providence, RI, 2002.
 
 \bibitem{Kha67}
 R.~Z.~Khasminskii, Necessary and sufficient conditions for the asymptotic stability of linear stochastic systems, \emph{Theory Probab. Appl.} \textbf{12} (1967), no.~1, 144--147.
@@ -442,17 +480,29 @@ R.~Z.~Khasminskii, \emph{Stochastic Stability of Differential Equations}, 2nd ed
 \bibitem{KGG}
 K.~Ku{\l}akowski, P.~Gawro\'nski, and P.~Gronek, The Heider balance: a continuous approach, \emph{Int. J. Mod. Phys. C} \textbf{16} (2005), no.~5, 707--716.
 
+\bibitem{Mao94}
+X.~Mao, Stochastic stabilization and destabilization, \emph{Systems Control Lett.} \textbf{23} (1994), no.~4, 279--290.
+
 \bibitem{MKKS}
 S.~A.~Marvel, J.~Kleinberg, R.~D.~Kleinberg, and S.~H.~Strogatz, Continuous-time model of structural balance, \emph{Proc. Natl. Acad. Sci. USA} \textbf{108} (2011), no.~5, 1771--1776.
+
+\bibitem{MSK09}
+S.~A.~Marvel, S.~H.~Strogatz, and J.~M.~Kleinberg, Energy landscape of social balance, \emph{Phys. Rev. Lett.} \textbf{103} (2009), no.~19, 198701.
 
 \bibitem{Rud26a}
 T.~Rudd, \emph{Almost Every Symmetric Start Reaches Structural Balance}, December 2026, DOI \texttt{10.5281/zenodo.25402666}.
 
 \bibitem{Rud26b}
-T.~Rudd, \emph{Periodic Orbits and Non-Convergence in Asymmetric Pure-Influence Structural Balance}, December 2026, DOI \texttt{10.5281/zenodo.25510250}.
+T.~Rudd, \emph{Reversible Obstructions and Transverse Stability in Asymmetric Pure-Influence Balance}, December 2026, DOI \texttt{10.5281/zenodo.25510250}.
+
+\bibitem{SDBD21}
+S.~L.~Smith, B.~Dherin, D.~G.~T.~Barrett, and S.~De, On the origin of implicit regularization in stochastic gradient descent, in \emph{Proc. 9th International Conference on Learning Representations (ICLR)}, 2021, \texttt{arXiv:2101.12176}.
 
 \bibitem{SV72}
 D.~W.~Stroock and S.~R.~S.~Varadhan, On the support of diffusion processes with applications to the strong maximum principle, in \emph{Proc. Sixth Berkeley Symp. Math. Statist. Probab.}, vol.~III, Univ. California Press, Berkeley, 1972, pp.~333--359.
+
+\bibitem{WZ65}
+E.~Wong and M.~Zakai, On the convergence of ordinary integrals to stochastic integrals, \emph{Ann. Math. Statist.} \textbf{36} (1965), no.~5, 1560--1564.
 
 \end{thebibliography}
 
