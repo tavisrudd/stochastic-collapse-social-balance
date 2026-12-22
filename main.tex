@@ -1,0 +1,459 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Prob}{\mathbf{P}}
+\newcommand{\RP}{\mathbf{RP}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sph}{\mathcal{S}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\tp}{^{\mathsf{T}}}
+\newcommand{\tri}{\triangle}
+
+\title{Stochastic Collapse into Social Isolates in Structural Balance Dynamics}
+\author{Tavis Rudd}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the deterministic normalized pure-influence model of structural balance, $Z' = \off(Z^2) - \tr(Z^3) Z$ on the unit Frobenius sphere $\Sph_n \subset \Sym_0(n)$ ($n \ge 4$), Lebesgue-almost every initial condition converges to a two-faction balanced state $Z_s$, while the switching-invariant isolated-node submanifolds $\{Z_{1j} = 0\ \forall j\}$ contain only unstable saddles. We prove that independent multiplicative triad noise reverses this local stability and turns every balanced single-triangle isolate state $Z_\tri = E Z_{\mathbf{1}_3} E \oplus 0_{n-3}$ (leaving $n - 3$ social isolates) into a strict local stochastic attractor, driving $100\%$ empirical collapse from generic starts in the tested attracting parameter regimes. First, in continuous time, adding independent Brownian noise $\sigma V_\tau(Z)\dd W_\tau$ to each triangle $\tau \in \binom{[n]}{3}$ with It\^o spherical projection makes every $Z_\tri$ an exact stochastic fixed point with exact tangential Lyapunov exponent $\Lambda_T^{\mathrm{It\hat{o}}}(3,\sigma) = -\frac{2}{\sqrt{6}} - \frac{\sigma^2}{3} < 0$ for all $\sigma \ge 0$; a computer-free Khasminskii proof establishes $\Lambda_N^{\mathrm{It\hat{o}}}(\sigma) \le C_0 - \frac{7}{384}\sigma^2 \to -\infty$ uniformly over all invariant measures on $\RP^2$, with formal small-$\sigma$ expansion $\frac{1}{\sqrt{6}} - \frac{7}{36}\sigma^2 + O(\sigma^4)$ and numerical threshold $\sigma_c^+ \approx 1.419$. Second, because each $V_\tau$ is a Riemannian gradient field, the Stratonovich form of the It\^o-projected SDE is noisy gradient ascent on the exact effective potential $F_{\mathrm{eff}}(Z) = \frac{1}{3}\tr(Z^3) - \frac{\sigma^2}{4}\sum_\tau \|V_\tau(Z)\|_F^2$, whereas the pure Stratonovich SDE shifts the normal exponent by $+\frac{1}{4}\sigma^2$ (proved strictly positive for all $\sigma > 3^{1/2}6^{1/4}$, with formal small-$\sigma$ expansion $\frac{1}{\sqrt{6}} + \frac{1}{18}\sigma^2 + O(\sigma^4) > 0$, and observed positive throughout); moreover, anti-balanced triangles $-Z_\tri$ also become locally attracting at large $\sigma$ (numerically above $\sigma_c^- \approx 2.603$). Third, in discrete time, tangent-space stochastic Euler with i.i.d.\ triangle-symmetric Bernoulli masking $B_\tau^{(t)} \sim \mathrm{Bern}(p)/p$ makes $Z_\tri$ a strict local stochastic attractor on an explicit open step-size window $(\eta_{\mathrm{bd}}(p), p\sqrt{6})$, collapsing $100\%$ of uniform random starts—and $100\%$ of starts directly at full structural balance $Z_{\mathbf{1}_n}$—to $Z_\tri$ across $n \in \{4, 5, 6\}$ at $p = 0.2, \eta = 0.48$, whereas projective normalization exhibits $0/15$ collapse from random starts at each $n \in \{4, 5, 6\}$. Fourth, we classify normal contraction on arbitrary finite simple graphs containing a triangle (yielding exact exponents for degrees $d_a \in \{0, 1, 2\}$, while $d_a = 3$ reduces to the complete-graph $3\times 3$ block), show that discrete asymmetric flows resist collapse on $(\frac{2}{3}p\sqrt{6}, p\sqrt{6})$ via an unstable cyclic skew mode, and generalize discrete local attraction to $4$-tuple-masked $4$-cycle balance onto $K_4 \oplus 0_{n-4}$.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+In the symmetric pure-influence model of structural balance \cite{CFPB, KGG, MKKS}, interpersonal appraisals among $n \ge 3$ agents evolve on the space $\Sym_0(n)$ of real symmetric zero-diagonal $n \times n$ matrices by $\dot X = \off(X^2)$, where $\off(M)$ zeroes the diagonal of $M$. Projecting onto the unit Frobenius sphere $\Sph_n = \{Z \in \Sym_0(n) : \|Z\|_F = 1\}$ in rescaled time $\dd s = \|X\|_F\dd t$ yields the Riemannian gradient ascent
+\begin{equation}\label{eq:det-flow}
+  Z' = \nabla_{\Sph} F(Z) = \off(Z^2) - \lambda(Z) Z, \qquad F(Z) = \frac{1}{3}\tr(Z^3), \qquad \lambda(Z) = \tr(Z^3).
+\end{equation}
+Our companion paper \cite{Rud26a} proved that from Lebesgue-almost every start $Z(0) \in \Sph_n$, \eqref{eq:det-flow} converges to one of the $2^{n-1}$ two-faction balanced equilibria $Z_s = (ss\tp - I_n)/\sqrt{n(n-1)}$ ($s \in \{\pm 1\}^n$). Because \eqref{eq:det-flow} commutes with sign switching $Z \mapsto EZE$ ($E = \diag(\pm 1)$), the isolated-node subspace $A_1 = \{Z \in \Sph_n : Z_{1j} = 0\ \forall j\}$ (the fixed-point set of $E = \diag(-1, 1, \dots, 1)$) is flow-invariant; however, every lower-clique balanced state $Z_{\mathbf{1}_k} \oplus 0_{n-k}$ ($3 \le k < n$) is a deterministic saddle with an unstable normal mode pulling isolated nodes back into the active clique. (In asymmetric pure-influence flows, different non-convergent mechanisms arise even deterministically \cite{Rud26b}.)
+
+In neural-network optimization, Chen, Kunin, Yamamura, and Ganguli \cite{CKYG23} showed that multiplicative gradient noise vanishing on symmetry-induced invariant subspaces can stabilize deterministic saddles—a phenomenon termed \emph{stochastic collapse}. Here we show that the exact same mechanism operates in structural balance dynamics when triad interactions are noisy, with a dramatic consequence: instead of converging to two-faction balance on all $n$ agents, multiplicative triad noise stabilizes single-triangle isolate states leaving $n - 3$ social isolates.
+
+For each unordered triangle $\tau = \{i, j, k\} \in \binom{[n]}{3}$, let $T_\tau(Z) \in \Sym_0(n)$ denote the contribution of $\tau$ to $\off(Z^2)$:
+\[
+  T_\tau(Z)_{ij} = T_\tau(Z)_{ji} = Z_{ik}Z_{kj}, \quad
+  T_\tau(Z)_{ik} = T_\tau(Z)_{ki} = Z_{ij}Z_{jk}, \quad
+  T_\tau(Z)_{jk} = T_\tau(Z)_{kj} = Z_{ji}Z_{ik},
+\]
+and $0$ elsewhere, so that $\off(Z^2) = \sum_\tau T_\tau(Z)$ and $T_\tau(Z) = \nabla_{\Sym_0} F_\tau(Z)$ is the Frobenius gradient of the triad potential $F_\tau(Z) = 2 Z_{ij}Z_{jk}Z_{ki}$ (since $\langle A, B\rangle = \tr(AB) = 2\sum_{i<j} A_{ij}B_{ij}$). Define its tangential projection $V_\tau(Z) := T_\tau(Z) - \langle Z, T_\tau(Z)\rangle Z = \nabla_{\Sph} F_\tau(Z)$, so that $\sum_\tau V_\tau(Z) = \nabla_{\Sph} F(Z)$.
+
+Consider the continuous-time \emph{It\^o-projected triad-noise SDE} on $\Sph_n$ driven by independent standard Brownian motions $\{W_\tau\}_{\tau \in \binom{[n]}{3}}$:
+\begin{equation}\label{eq:ito-sde}
+  \dd Z_t = \nabla_{\Sph} F(Z_t)\dd t + \sigma \sum_{\tau \in \binom{[n]}{3}} V_\tau(Z_t)\dd W_\tau - \frac{\sigma^2}{2}\left(\sum_{\tau \in \binom{[n]}{3}} \|V_\tau(Z_t)\|_F^2\right) Z_t\dd t.
+\end{equation}
+Since $\langle Z, V_\tau(Z)\rangle = \langle Z, T_\tau(Z)\rangle(1 - \|Z\|_F^2)$ and $\langle Z, \nabla_{\Sph} F(Z)\rangle = \tr(Z^3)(1 - \|Z\|_F^2)$, It\^o's formula on $\Sym_0(n)$ yields
+\[
+  \dd(\|Z_t\|_F^2)
+  = \Bigl(2\tr(Z_t^3) + \sigma^2\sum_\tau \|V_\tau(Z_t)\|_F^2\Bigr)(1 - \|Z_t\|_F^2)\dd t
+    + 2\sigma\sum_\tau \langle Z_t, T_\tau(Z_t)\rangle(1 - \|Z_t\|_F^2)\dd W_\tau,
+\]
+so $\|Z_t\|_F^2 - 1$ solves a linear homogeneous SDE with bounded local coefficients on any ball; hence if $\|Z_0\|_F = 1$, then $\|Z_t\|_F \equiv 1$ for all $t \ge 0$, and as the coefficients are smooth on the compact manifold $\Sph_n$, \eqref{eq:ito-sde} admits a unique global strong solution on $\Sph_n$. Let $Z_{\mathbf{1}_3} = (J_3 - I_3)/\sqrt{6} \in \Sph_3$ ($c_3 := 1/\sqrt{6}$), and call any switching- and permutation-equivalent embedding $Z_\tri = E Z_{\mathbf{1}_3} E \oplus 0_{n-3} \in \Sph_n$ ($E = \diag(\pm 1)$) a \emph{balanced single-triangle isolate state} (there are $4\binom{n}{3}$ such states). Throughout, we call a stochastic fixed point $Z_*$ a \emph{strict local stochastic attractor} if it is locally exponentially stable in probability: for every $\varepsilon > 0$ and $\rho > 0$ there exists $\delta > 0$ such that $\|Z_0 - Z_*\|_F < \delta$ implies
+\[
+  \Prob\!\left(\sup_{t \ge 0}\|Z_t - Z_*\|_F < \rho \ \text{ and }\ \limsup_{t \to \infty}\frac{1}{t}\log\|Z_t - Z_*\|_F < 0\right) \ge 1 - \varepsilon.
+\]
+
+\begin{theorem}[Continuous-time It\^o stochastic collapse]\label{thm:ito-sde-collapse}
+For every $n \ge 4$ and every $\sigma \ge 0$, every balanced single-triangle isolate state $Z_\tri = E Z_{\mathbf{1}_3} E \oplus 0_{n-3} \in \Sph_n$ is an exact stochastic fixed point of \eqref{eq:ito-sde} ($V_\tau(Z_\tri) = 0$ for all $\tau$). Its linearization on $T_{Z_\tri}\Sph_n$ decouples into:
+\begin{enumerate}
+  \item a $2$-dimensional tangential block on $T_{Z_{\mathbf{1}_3}}\Sph_3$ with exact Lyapunov exponent
+  \begin{equation}\label{eq:ito-lamT}
+    \Lambda_T^{\mathrm{It\hat{o}}}(3, \sigma) = -\frac{2}{\sqrt{6}} - \frac{\sigma^2}{3} < 0 \qquad \forall\,\sigma \ge 0;
+  \end{equation}
+  \item $\binom{n-3}{2}$ decoupled scalar isolate--isolate edges $H_{ab}$ ($4 \le a < b \le n$) with exact Lyapunov exponent $\Lambda_{\mathrm{iso}}^{\mathrm{It\hat{o}}}(\sigma) = -c_3 - \frac{1}{12}\sigma^2 < 0$;
+  \item $(n - 3)$ identically distributed $3$-dimensional normal blocks $v_t \in \R^3$ (one per isolated node, sharing $W_0 = W_{\{1,2,3\}}$) obeying the linear It\^o SDE
+  \begin{equation}\label{eq:normal-sde}
+    \dd v_t = c_3(\tilde A - I_3) v_t\dd t + \sigma c_3\left(-v_t\dd W_0 + \sum_{1 \le a < b \le 3} E_{ab} v_t\dd W_{ab}\right),
+  \end{equation}
+  where $\tilde A = J_3 - I_3$ and $E_{ab} = e_a e_b\tp + e_b e_a\tp$. For every $\sigma > 0$, the angular process $u_t = v_t/\|v_t\|_2$ on $\RP^2$ has a unique smooth strictly positive invariant probability measure $\pi_\sigma$, and the top Lyapunov exponent $\Lambda_N^{\mathrm{It\hat{o}}}(\sigma)$ satisfies the uniform computer-free upper bound
+  \begin{equation}\label{eq:khas-bound}
+    \Lambda_N^{\mathrm{It\hat{o}}}(\sigma) \le C_0 - \frac{7}{384}\sigma^2 \xrightarrow[\sigma \to \infty]{} -\infty,
+  \end{equation}
+  where $C_0 := \sup_{u \in S^2}\bigl(c_3\langle u, (\tilde A - I_3)u\rangle - \frac{1}{2}\mathcal L_{\mathrm{det}}(e_2)\bigr) \le \frac{7}{4} c_3$ is a finite variational constant independent of $\sigma$ and $\pi_\sigma$ (with $e_2(u^2) = u_1^2 u_2^2 + u_1^2 u_3^2 + u_2^2 u_3^2$ and $\mathcal L_{\mathrm{det}}$ the deterministic angular generator defined in Section~\ref{sec:ito-proofs}; numerically $C_0 \approx c_3$). Moreover, the formal small-$\sigma$ Arnold--Papanicolaou--Wihstutz (APW) expansion \cite{APW86} around $u_1 = (1,1,1)\tp/\sqrt{3}$ gives $\Lambda_N^{\mathrm{It\hat{o}}}(\sigma) = c_3 - \frac{7}{36}\sigma^2 + O(\sigma^4)$.
+\end{enumerate}
+Consequently, for all sufficiently large $\sigma$ (in particular $\sigma > \sqrt{384 C_0 / 7}$), every linearized Lyapunov exponent at $Z_\tri$ is strictly negative and every $Z_\tri$ is a strict local stochastic attractor of \eqref{eq:ito-sde}. Numerically, $\Lambda_N^{\mathrm{It\hat{o}}}(\sigma)$ changes sign near $\sigma_c^+ \approx 1.419 \pm 0.003$.
+\end{theorem}
+
+Converting \eqref{eq:ito-sde} into Stratonovich form reveals an exact Riemannian effective potential, an It\^o-versus-Stratonovich dichotomy, and stabilization of the anti-balanced triangles $-Z_\tri$ at large $\sigma$ (Figure~\ref{fig:lyap}).
+
+\begin{proposition}[Stratonovich effective potential and anti-balanced stabilization]\label{prop:ito-strat-three-phase}
+Let $n \ge 4$.
+\begin{enumerate}
+  \item The Stratonovich form of the It\^o-projected SDE \eqref{eq:ito-sde} is noisy Riemannian gradient ascent on $\Sph_n$ for the exact effective potential
+  \begin{equation}\label{eq:feff}
+    F_{\mathrm{eff}}(Z) := \frac{1}{3}\tr(Z^3) - \frac{\sigma^2}{4}\sum_{\tau \in \binom{[n]}{3}} \|V_\tau(Z)\|_F^2,
+  \end{equation}
+  namely $\dd Z_t = \nabla_{\Sph} F_{\mathrm{eff}}(Z_t)\dd t + \sigma \sum_\tau V_\tau(Z_t) \circ \dd W_\tau$.
+  \item By contrast, the pure Stratonovich triad-noise SDE $\dd Z_t = \nabla_{\Sph} F(Z_t)\dd t + \sigma \sum_\tau V_\tau(Z_t) \circ \dd W_\tau$ preserves $\Sph_n$, fixes every $Z_\tri$, and has exact tangential exponent $\Lambda_T^{\mathrm{Strat}}(3, \sigma) = -\frac{2}{\sqrt{6}}$, isolate--isolate exponent $\Lambda_{\mathrm{iso}}^{\mathrm{Strat}}(\sigma) = -c_3 < 0$, and exact normal shift
+  \[
+    \Lambda_N^{\mathrm{Strat}}(\sigma) = \Lambda_N^{\mathrm{It\hat{o}}}(\sigma) + \frac{1}{4}\sigma^2 \ge -2c_3 + \frac{1}{9}\sigma^2,
+  \]
+  which is strictly positive for all $\sigma > 3^{1/2} 6^{1/4} \approx 2.7108$ (with formal small-$\sigma$ expansion $c_3 + \frac{1}{18}\sigma^2 + O(\sigma^4) > 0$; numerically $\Lambda_N^{\mathrm{Strat}}(\sigma) > 0$ across all tested $\sigma \ge 0$ and $\Lambda_N^{\mathrm{Strat}}(20)/20^2 \approx +0.163$, suggesting an asymptotic ratio near $\frac{1}{6}$).
+  \item For the anti-balanced single-triangle isolate states $-Z_\tri$, the It\^o-projected SDE \eqref{eq:ito-sde} has exact tangential exponent $\Lambda_T^-(3, \sigma) = +\frac{2}{\sqrt{6}} - \frac{\sigma^2}{3}$ (negative iff $\sigma > 6^{1/4} \approx 1.5651$), exact isolate--isolate exponent $\Lambda_{\mathrm{iso}}^-(\sigma) = +c_3 - \frac{1}{12}\sigma^2$ (for $n \ge 5$, negative iff $\sigma > 24^{1/4} \approx 2.2134$), and normal exponent $\Lambda_N^-(\sigma) \le C_0^- - \frac{7}{384}\sigma^2 \to -\infty$ ($C_0^- \le \frac{11}{4} c_3$, numerically $C_0^- \approx 0.827$). Thus every $-Z_\tri$ also becomes a strict local stochastic attractor for all $\sigma > \sqrt{384 C_0^-/7}$ (which automatically exceeds $24^{1/4}$ since $C_0^- \ge 2c_3$). Numerically, $\Lambda_N^-(\sigma)$ changes sign near $\sigma_c^- \approx 2.603 \pm 0.003 > 24^{1/4}$, numerically giving three stability regimes for $\pm Z_\tri$: neither stable ($0 \le \sigma < \sigma_c^+$), balanced $+Z_\tri$ stable ($\sigma_c^+ < \sigma < \sigma_c^-$), and both $\pm Z_\tri$ stable ($\sigma > \sigma_c^-$).
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.0cm, y=2.6cm, >=stealth]
+  % Shaded three-phase regions
+  \fill[blue!6] (0, -0.62) rectangle (1.419, 0.92);
+  \fill[green!7] (1.419, -0.62) rectangle (2.603, 0.92);
+  \fill[orange!9] (2.603, -0.62) rectangle (3.5, 0.92);
+  % Axes
+  \draw[->] (0, 0) -- (3.62, 0) node[right] {$\sigma$};
+  \draw[->] (0, -0.65) -- (0, 0.98) node[above] {$\Lambda_N(\sigma)$};
+  % Vertical regime markers
+  \draw[dashed, gray!70] (1.419, -0.62) -- (1.419, 0.92);
+  \draw[dashed, gray!70] (2.603, -0.62) -- (2.603, 0.92);
+  \node[font=\scriptsize, anchor=north] at (0.71, 0.90) {Phase I: no $\pm Z_\tri$};
+  \node[font=\scriptsize, anchor=north] at (2.01, 0.90) {Phase II: $+Z_\tri$};
+  \node[font=\scriptsize, anchor=north] at (3.05, 0.90) {Phase III: $\pm Z_\tri$};
+  \node[font=\scriptsize, anchor=north] at (1.419, -0.63) {$\sigma_c^+ \approx 1.419$};
+  \node[font=\scriptsize, anchor=north] at (2.603, -0.63) {$\sigma_c^- \approx 2.603$};
+  % Ticks
+  \foreach \x in {0.5, 1.0, 2.0, 3.0} \draw (\x, 0.02) -- (\x, -0.02) node[below, font=\scriptsize] {$\x$};
+  \foreach \y in {-0.5, 0.5} \draw (0.03, \y) -- (-0.03, \y) node[left, font=\scriptsize] {$\y$};
+  % Clipped curves (exact M=2000, dt=0.002 ensemble points from verify.py)
+  \begin{scope}
+    \clip (0, -0.62) rectangle (3.50, 0.92);
+    % Pure Stratonovich curve (exact shift +0.25*sigma^2)
+    \draw[very thick, red!75!black] plot[smooth] coordinates {
+      (0.0, 0.4082) (0.5, 0.4221) (1.0, 0.4615) (1.419, 0.5029) (1.6, 0.5263) (2.0, 0.6190) (2.4, 0.8011) (2.6, 0.935)
+    };
+    % Analytic lower bound for Stratonovich: -2 c3 + sigma^2 / 9
+    \draw[dashed, red!65!black] plot[smooth] coordinates {
+      (1.3, -0.629) (1.8, -0.456) (2.4, -0.176) (2.711, 0.0) (3.2, 0.321) (3.5, 0.545)
+    };
+    % Anti-balanced -Z_tri Ito curve
+    \draw[very thick, orange!80!black] plot[smooth] coordinates {
+      (0.0, 0.8165) (0.5, 0.7882) (1.0, 0.6975) (1.5, 0.5348) (2.0, 0.3129) (2.4, 0.1084) (2.603, 0.0003) (3.0, -0.2269) (3.5, -0.5402)
+    };
+    % Balanced +Z_tri Ito curve
+    \draw[very thick, blue!75!black] plot[smooth] coordinates {
+      (0.0, 0.4082) (0.5, 0.3596) (1.0, 0.2115) (1.419, -0.0005) (1.6, -0.1137) (2.0, -0.3810) (2.4, -0.6389)
+    };
+    % Analytic Khasminskii upper bound C0 - 7/384 sigma^2 (C0 ~ c3 = 0.4082)
+    \draw[dashed, blue!65!black] plot[smooth] coordinates {
+      (0.0, 0.4082) (1.0, 0.3900) (2.0, 0.3353) (3.0, 0.2442) (3.5, 0.1850)
+    };
+  \end{scope}
+  % Curve labels outside clip
+  \node[font=\scriptsize, red!75!black, anchor=west] at (2.42, 0.81) {$\Lambda_N^{\mathrm{Strat}}$};
+  \node[font=\scriptsize, red!65!black, anchor=west] at (3.50, 0.545) {$-2c_3 + \frac{1}{9}\sigma^2$};
+  \node[font=\scriptsize, orange!80!black, anchor=west] at (3.50, -0.54) {$\Lambda_N^-$};
+  \node[font=\scriptsize, blue!75!black, anchor=north west] at (2.22, -0.44) {$\Lambda_N^{\mathrm{It\hat{o}}}$};
+  \node[font=\scriptsize, blue!65!black, anchor=west] at (3.50, 0.185) {$C_0 - \frac{7}{384}\sigma^2$};
+\end{tikzpicture}
+\caption{Normal Lyapunov exponents $\Lambda_N^{\mathrm{It\hat{o}}}(\sigma)$ (balanced $+Z_\tri$), $\Lambda_N^-(\sigma)$ (anti-balanced $-Z_\tri$), and $\Lambda_N^{\mathrm{Strat}}(\sigma) = \Lambda_N^{\mathrm{It\hat{o}}}(\sigma) + \frac{1}{4}\sigma^2$ (pure Stratonovich), computed from $M = 2000$ ensemble trajectories ($\dd t = 0.002$, $\mathrm{steps} = 15{,}000$, $\mathrm{burn} = 2500$; checked in \texttt{verification/verify.py}), alongside the computer-free Khasminskii upper bound $C_0 - \frac{7}{384}\sigma^2$ ($C_0 \approx c_3$) and Stratonovich lower bound $-2c_3 + \frac{1}{9}\sigma^2$. Shaded regions indicate the three numerical stability regimes for $\pm Z_\tri$.}
+\label{fig:lyap}
+\end{figure}
+
+Next we analyze discrete-time asynchronous triad updates with Bernoulli masks $B_\tau^{(t)} \sim \mathrm{Bern}(p)/p$ ($p \in (0, 1)$) that are independent across both triangles $\tau$ and time steps $t$, setting $M_t(Z) := \sum_\tau B_\tau^{(t)} T_\tau(Z)$ ($\E[M_t(Z)] = \off(Z^2)$) and $\mathrm{unit}(M) := M/\|M\|_F$. Comparing the two natural spherical discretizations—\emph{tangent-space stochastic Euler}
+\begin{equation}\label{eq:disc-tang}
+  Z_{t+1} = \mathrm{unit}\Bigl(Z_t + \eta\bigl(M_t(Z_t) - \tr(Z_t M_t(Z_t)) Z_t\bigr)\Bigr)
+\end{equation}
+(whose argument always has Frobenius norm $\ge 1$ because $M_t - \langle Z_t, M_t\rangle Z_t \perp Z_t$, so the update never hits zero) and the \emph{projective update} $Z_{t+1} = \mathrm{unit}(Z_t + \eta M_t(Z_t))$—uncovers a sharp discretization dichotomy.
+
+\begin{theorem}[Discrete Bernoulli-masked collapse and projective dichotomy]\label{thm:discrete-bernoulli-collapse}
+Let $n \ge 4$ and $p \in (0, 1)$. Under tangent-space stochastic Euler \eqref{eq:disc-tang} with i.i.d.\ triangle-symmetric Bernoulli masking $B_\tau^{(t)} \sim \mathrm{Bern}(p)/p$:
+\begin{enumerate}
+  \item Every balanced single-triangle isolate state $Z_\tri = E Z_{\mathbf{1}_3} E \oplus 0_{n-3}$ is an exact stochastic fixed point ($M_t(Z_\tri) - \tr(Z_\tri M_t(Z_\tri)) Z_\tri \equiv 0$) with exact tangential Lyapunov exponent
+  \begin{equation}\label{eq:disc-lamT}
+    \Lambda_T(3, \eta, p) = p \log\left|1 - \frac{2\eta}{p\sqrt{6}}\right| < 0 \iff 0 < \eta < \eta^*(p) := p\sqrt{6}
+  \end{equation}
+  (taking the value $-\infty$ at $\eta = \frac{1}{2}p\sqrt{6}$).
+  \item Its normal space decouples into $\binom{n-3}{2}$ scalar isolate--isolate edges with exponent $p\log|1 - \frac{\eta}{p\sqrt{6}}|$ and $(n - 3)$ identically distributed $3$-dimensional cocycles $v_{t+1} = G_t v_t$, where $G_t = (1 - \eta c_3 B_0^{(t)})I_3 + \eta c_3 \tilde B_t$ ($\tilde B_t = \sum_{a<b} B_{ab}^{(t)} E_{ab}$). On $0 < \eta < p\sqrt{6}$, $\|G_t\|_{\mathrm{op}} < 3$ always, while the event $\{B_0^{(t)} = 1/p,\, \tilde B_t = 0\}$ has probability $q := p(1-p)^3$, giving
+  \begin{equation}\label{eq:disc-lamN}
+    \Lambda_N(\eta, p) \le q \log\left|1 - \frac{\eta}{p\sqrt{6}}\right| + (1 - q)\log 3 \xrightarrow[\eta \to p\sqrt{6}^-]{} -\infty.
+  \end{equation}
+  Hence on the explicit open window $(\eta_{\mathrm{bd}}(p), p\sqrt{6}) \subset (0, p\sqrt{6})$, where $\eta_{\mathrm{bd}}(p) := p\sqrt{6}\bigl(1 - 3^{-(1-q)/q}\bigr)$, all linearized Lyapunov exponents at $Z_\tri$ are strictly negative and $Z_\tri$ is a strict local stochastic attractor (lying strictly below the deterministic Euler limits $\eta_{\mathrm{det},\mathrm{sub}} = \sqrt{6}$ for all $p < 1$ and $\eta_{\mathrm{det},\mathrm{bal}}(n) = 2\sqrt{(n-1)/n}$—from the row-sum-zero tangential modes at $Z_{\mathbf{1}_n}$ with eigenvalue $-\sqrt{n/(n-1)}$—whenever $p < \sqrt{2(n-1)/(3n)}$).
+  \item For the frozen-clique normal cocycle surrogate around $Z_{\mathbf{1}_m} \oplus 0_1$ ($m = n - 1 \ge 3$, where the active $m$-clique is held at $Z_{\mathbf{1}_m}$ and only the normalizing factor and incident triangles are masked), let $\Lambda_{\mathrm{det}}(n, \eta)$ denote each scheme's own deterministic ($p = 1$) top normal exponent for small $\eta$ ($\log(1 + \eta c_m)$ for tangent-space on $\eta < 2\sqrt{m(m-1)}/(m-2)$ vs.\ $\log\frac{1 + \eta(m-1)c_m}{1 + \eta(m-2)c_m}$ for projective) and $\Lambda_{\mathrm{frozen}}(n, \eta, p)$ its stochastic top normal exponent. The formal small-$\eta$ APW expansion \cite{APW86} $\Lambda_{\mathrm{frozen}}(n, \eta, p) = \Lambda_{\mathrm{det}}(n, \eta) + \frac{1}{2}\eta^2\frac{1-p}{p}\kappa(m) + O(\eta^3)$ has exact rational coefficients
+  \[
+    \kappa_{\mathrm{tang,tri}}(m) = -\frac{m^2 - 2}{m^2(m - 1)}, \qquad
+    \kappa_{\mathrm{proj,tri}}(m) = -\frac{m^3 - m^2 - 14m + 26}{m^2(m - 1)^2},
+  \]
+  both strictly negative for all $m \ge 3$ (with $\kappa_{\mathrm{proj,tri}}$ seven times weaker at $m = 3$: $-\frac{1}{18}$ vs.\ $-\frac{7}{18}$). In full nonlinear dynamics at $p = 0.2$, $\eta = 0.48$, tangent-space Euler \eqref{eq:disc-tang} collapses $10/10$ uniform random starts and $10/10$ starts directly at full structural balance $Z_{\mathbf{1}_n}$ onto genuine balanced triangles $Z_\tri$ ($n = 4, 5, 6$), whereas projective normalization shows $0/15$ collapse from uniform random starts at each $n \in \{4, 5, 6\}$.
+\end{enumerate}
+\end{theorem}
+
+Finally, we classify incomplete graphs, establish a discrete-time asymmetric obstruction, and generalize discrete local attraction to $4$-cycle balance.
+
+\begin{corollary}[Incomplete graphs, asymmetric obstruction, and $4$-cycle balance]\label{cor:incomplete-and-4cycle}
+The following structural extensions and obstructions hold:
+\begin{enumerate}
+  \item \emph{Incomplete graphs:} Let $G = (V, E)$ be any finite simple graph ($|V| \ge 4$) containing a triangle $\tau_0 = \{1, 2, 3\}$, and restrict \eqref{eq:ito-sde} and \eqref{eq:disc-tang} to the edge-restricted unit sphere $\Sph(G) = \{Z \in \Sph_n : Z_{ij} = 0\ \forall \{i,j\} \notin E\}$. Then every balanced embedding $Z_{\tau_0} \in \Sph(G)$ is an exact stochastic fixed point with the exact tangential exponent \eqref{eq:ito-lamT} or \eqref{eq:disc-lamT}, every isolate--isolate edge $\{a, b\} \in E$ ($a, b \notin \tau_0$) decouples with the scalar exponent $-c_3 - \frac{1}{12}\sigma^2$ (continuous) or $p\log|1 - \frac{\eta}{p\sqrt{6}}|$ (discrete), and the normal block of each vertex $a \notin \tau_0$ depends only on its degree $d_a := |N_G(a) \cap \tau_0| \in \{0, 1, 2, 3\}$ into $\tau_0$:
+  \begin{itemize}
+    \item $d_a = 0$: empty block;
+    \item $d_a = 1$: scalar mode with exact exponent $-c_3 - \frac{1}{12}\sigma^2$ (continuous) or $p\log|1 - \frac{\eta}{p\sqrt{6}}|$ (discrete);
+    \item $d_a = 2$: $2 \times 2$ block diagonalized by $(1, \pm 1)\tp/\sqrt{2}$ with exact top Lyapunov exponent $-\frac{1}{6}\sigma^2 < 0$ for all $\sigma > 0$ (continuous, neutral at $\sigma = 0$, so $\sigma_c^+ = 0$) and $p(1-p)\log|1 - \frac{\eta^2}{6p^2}| < 0$ for all $\eta \in (0, p\sqrt{6})$ (discrete);
+    \item $d_a = 3$: identical to the complete-graph $3 \times 3$ block of Theorems~\ref{thm:ito-sde-collapse} and~\ref{thm:discrete-bernoulli-collapse}.
+  \end{itemize}
+  In particular, $Z_{\tau_0}$ becomes a strict local stochastic attractor on $\Sph(G)$ for all sufficiently large $\sigma$ (all $\sigma > 0$ if $\max_{a \notin \tau_0} d_a \le 2$) and on $(\eta_{\mathrm{bd}}(p), p\sqrt{6})$ in discrete time (all of $(0, p\sqrt{6})$ if $\max_{a \notin \tau_0} d_a \le 2$).
+  \item \emph{Asymmetric discrete obstruction:} Consider the discrete tangent-space stochastic Euler map $X_{t+1} = \mathrm{unit}\bigl(X_t + \eta(M_t(X_t) - \tr(X_t\tp M_t(X_t)) X_t)\bigr)$ on the asymmetric unit sphere $\Sph_n^{\mathrm{asym}} \subset \R^{n\times n}_{\mathrm{zero\text{-}diag}}$, where $M_t(X)_{ab} := \sum_{c \ne a,b} B_{\{a,b,c\}}^{(t)} X_{ac} X_{cb}$ assigns the same scalar mask $B_{\{i,j,k\}}^{(t)}$ to all $6$ ordered pairs of each triangle $\{i, j, k\}$. At $Z_\tri$, the $1$-dimensional cyclic skew-symmetric mode inside $K_3$ has exact Lyapunov exponent $\Lambda_{T,\mathrm{skew}} = p\log|1 - \frac{3\eta}{p\sqrt{6}}|$, which is strictly positive throughout $(\frac{2}{3}p\sqrt{6}, p\sqrt{6})$ (while the other two skew modes on $K_3$ are linearly neutral with multiplier $1$, vector-field eigenvalue $0$), destabilizing $Z_\tri$ throughout $(\frac{2}{3}p\sqrt{6}, p\sqrt{6})$.
+  \item \emph{$4$-tuple-masked $4$-cycle balance:} For the $4$-cycle balance potential ($n \ge 5$)
+  \[
+    F_4(Z) = 2\sum_{S \in \binom{[n]}{4}} \sum_{C \in \mathrm{Ham}(S)} \prod_{e \in C} Z_e
+  \]
+  under tangent-space stochastic Euler \eqref{eq:disc-tang} with i.i.d.\ Bernoulli masks $B_S^{(t)} \sim \mathrm{Bern}(p)/p$ on unordered $4$-subsets $S$ ($M_t(Z) = \sum_S B_S^{(t)}\nabla_{\Sym_0} F_{4,S}(Z)$), every switching- and permutation-equivalent embedding $E Z_{\mathbf{1}_4} E \oplus 0_{n-4}$ ($8\binom{n}{4}$ states) is an exact stochastic fixed point with top tangential exponent
+  \[
+    \Lambda_T(4, \eta, p) = \max\!\left(p\log\left|1 - \frac{\eta}{3p}\right|,\; p\log\left|1 - \frac{\eta}{6p}\right|\right) < 0 \qquad \forall\,\eta \in (0, 6p)
+  \]
+  (the paired mode dominates on $(0, 4p)$ and the anti-paired mode on $[4p, 6p)$), isolate--isolate exponent $p\log|1 - \frac{\eta}{6p}| < 0$, and $4$-dimensional normal cocycles obeying $\|G_t\|_{\mathrm{op}} < 4$ on $(0, 6p)$ with contraction event $G_t = (1 - \frac{\eta}{6p})I_4$ of probability $q_4 := p(1-p)^4$, yielding $\Lambda_N(\eta, p) \le q_4\log|1 - \frac{\eta}{6p}| + (1 - q_4)\log 4 \to -\infty$ as $\eta \to (6p)^-$. Hence every $E Z_{\mathbf{1}_4} E \oplus 0_{n-4}$ is a strict local stochastic attractor on the explicit open window $\bigl(6p(1 - 4^{-(1-q_4)/q_4}),\, 6p\bigr)$.
+\end{enumerate}
+\end{corollary}
+
+\section{Proofs for the continuous-time It\^o SDE}\label{sec:ito-proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ito-sde-collapse}]
+By switching and permutation invariance, take $Z_\tri = Z_{\mathbf{1}_3} \oplus 0_{n-3}$ on vertices $\{1, 2, 3\}$. Every triangle $\tau \ne \{1, 2, 3\}$ contains at least one vertex $a \ge 4$ whose incident edges vanish at $Z_\tri$, so $T_\tau(Z_\tri) = 0$ and $V_\tau(Z_\tri) = 0$. For $\tau_0 = \{1, 2, 3\}$, $T_{\tau_0}(Z_\tri) = c_3 Z_\tri$ and $\langle Z_\tri, T_{\tau_0}(Z_\tri)\rangle = c_3$, so $V_{\tau_0}(Z_\tri) = 0$. Thus both drift and diffusion of \eqref{eq:ito-sde} vanish at $Z_\tri$.
+
+Linearizing \eqref{eq:ito-sde} at $Z_\tri$ on $T_{Z_\tri}\Sph_n$, the radial correction $-\frac{\sigma^2}{2}\sum_\tau \|V_\tau(Z)\|_F^2 Z$ vanishes to second order at $Z_\tri$ because $V_\tau(Z_\tri) = 0$, so its derivative at $Z_\tri$ vanishes. Hence the linearized It\^o SDE on $H \in T_{Z_\tri}\Sph_n$ is
+\[
+  \dd H_t = D(\nabla_{\Sph} F)(Z_\tri)[H_t]\dd t + \sigma \sum_\tau DV_\tau(Z_\tri)[H_t]\dd W_\tau.
+\]
+Decompose $H \in T_{Z_\tri}\Sph_n$ into: (i) the $2$-dimensional tangential block $H_A \in T_{Z_{\mathbf{1}_3}}\Sph_3$; (ii) the $(n-3)$ normal vectors $v^{(a)} = (H_{1a}, H_{2a}, H_{3a})\tp \in \R^3$ ($a \ge 4$); and (iii) the $\binom{n-3}{2}$ isolate--isolate entries $H_{ab}$ ($4 \le a < b \le n$). Only $\tau_0 = \{1, 2, 3\}$ and the $3(n-3)$ triangles $\{i, j, a\}$ ($1 \le i < j \le 3$, $a \ge 4$) have nonzero differential at $Z_\tri$:
+\begin{itemize}
+  \item For $\tau_0$: $DT_{\tau_0}(Z_\tri)[H_A] = -c_3 H_A$ (since $\off(Z_{\mathbf{1}_3} H_A + H_A Z_{\mathbf{1}_3}) = -c_3 H_A$ on $T_{Z_{\mathbf{1}_3}}\Sph_3$, where $\tr(Z_{\mathbf{1}_3} H_A) = 0$), while $DT_{\tau_0}(Z_\tri)[v^{(a)}] = 0$ and $DT_{\tau_0}(Z_\tri)[H_{ab}] = 0$. Because $Z_\tri^2 = c_3 Z_\tri + 2 c_3^2(I_3 \oplus 0_{n-3})$ and $H$ is zero-diagonal, $D\langle Z, T_{\tau_0}(Z)\rangle|_{Z_\tri}[H] = 3\tr(Z_\tri^2 H) = 3c_3\langle Z_\tri, H\rangle = 0$ on $T_{Z_\tri}\Sph_n$, giving
+  \[
+    DV_{\tau_0}(Z_\tri)[H_A] = -2c_3 H_A, \qquad
+    DV_{\tau_0}(Z_\tri)[v^{(a)}] = -c_3 v^{(a)}, \qquad
+    DV_{\tau_0}(Z_\tri)[H_{ab}] = -c_3 H_{ab}.
+  \]
+  \item For $\tau = \{i, j, a\}$ ($1 \le i < j \le 3$, $a \ge 4$): $DV_\tau(Z_\tri)$ acts only on $v^{(a)}$, mapping $v^{(a)} \mapsto c_3 E_{ij} v^{(a)}$.
+\end{itemize}
+Thus the linearization decouples into the three stated blocks:
+\begin{enumerate}
+  \item On $T_{Z_{\mathbf{1}_3}}\Sph_3$, $\dd H_A = -2c_3 H_A\dd t - 2\sigma c_3 H_A\dd W_0$, a scalar geometric Brownian motion with exact Lyapunov exponent $-2c_3 - \frac{1}{2}(2\sigma c_3)^2 = -\frac{2}{\sqrt{6}} - \frac{\sigma^2}{3} < 0$.
+  \item On each isolate--isolate edge $H_{ab}$ ($4 \le a < b \le n$), $\dd H_{ab} = -c_3 H_{ab}\dd t - \sigma c_3 H_{ab}\dd W_0$, with exact Lyapunov exponent $-c_3 - \frac{1}{2}(\sigma c_3)^2 = -c_3 - \frac{1}{12}\sigma^2 < 0$.
+  \item Each normal vector $v_t = v^{(a)}_t \in \R^3$ obeys \eqref{eq:normal-sde}. Projecting onto the unit sphere $u_t = v_t / \|v_t\|_2 \in S^2$ (which descends to $\RP^2$) produces a Feller diffusion on the compact manifold $\RP^2$, so at least one invariant probability measure $\pi_\sigma$ exists by Krylov--Bogoliubov. Because $\sum_{a<b} E_{ab}^2 = 2I_3$ is purely radial, the angular projection has zero It\^o--Stratonovich correction from $\{E_{ab}\}$, and its diffusion part is $\mathcal L_{\mathrm{off}} = \frac{1}{2}\sum_{a<b} X_{ab}^2$ for the projected fields $X_{ab}(u) = E_{ab} u - \langle u, E_{ab} u\rangle u$. Computing $\det(u, E_{12} u, E_{13} u) = u_1(2 u_1^2 - 1)$ and its cyclic analogues shows that $\{X_{ab}(u)\}$ spans $T_u\RP^2$ everywhere except at the six points $(\pm 1, \pm 1, 0)\tp/\sqrt{2}$ and permutations in $\RP^2$ (up to overall sign); under the standard convention $[X, Y] = DY[X] - DX[Y]$, the Lie bracket $[X_{13}, X_{23}](u) = [E_{23}, E_{13}]u$ equals $(-1, 1, 0)\tp/\sqrt{2}$ at $(1, 1, 0)\tp/\sqrt{2}$ and $(1, 1, 0)\tp/\sqrt{2}$ at $(1, -1, 0)\tp/\sqrt{2}$ (and symmetrically at the remaining four points), restoring full rank. Thus $\mathrm{Lie}\{X_{ab}\}(u) = T_u\RP^2$ everywhere (the strong/parabolic H\"ormander condition), so both $\partial_t - \mathcal L$ and $\mathcal L^*$ are hypoelliptic \cite{Hor67} and transition and invariant measures have smooth densities. Moreover, Chow--Rashevskii controllability of the driftless system $\dot u = \sum_{a<b}\alpha_{ab} X_{ab}(u)$ transfers to the drifted system $\dot u = X_0(u) + \sum_{a<b}\alpha_{ab} X_{ab}(u)$ because unbounded controls rescaled as $\varepsilon^{-1}\tilde\alpha$ on $[t-\varepsilon, t]$ override the bounded drift $X_0$ on arbitrarily short times; hence by the Stroock--Varadhan support theorem \cite{SV72}, $P_t(x, U) > 0$ for all $t > 0$, $x \in \RP^2$, and nonempty open $U \subset \RP^2$. Continuity of invariant densities precludes two distinct ergodic measures with disjoint nonempty open positivity sets, giving uniqueness of $\pi_\sigma$, and the strong maximum principle for $\mathcal L^* \rho = 0$ \cite{SV72} (with propagation set $\RP^2$) ensures $\rho(u) > 0$ everywhere on $\RP^2$ for every $\sigma > 0$.
+
+  Applying It\^o's formula to $\log\|v_t\|_2$, let $s_i = u_i^2$ ($s_1 + s_2 + s_3 = 1$), $e_2 = s_1s_2 + s_1s_3 + s_2s_3$, and $e_3 = s_1s_2s_3$. Since $\|E_{ab} u\|_2^2 = s_a + s_b$ and $\langle u, E_{ab} u\rangle^2 = 4 s_a s_b$, summing over the three pairs gives $\sum_{a<b}\|E_{ab} u\|_2^2 = 2$ and $\sum_{a<b}\langle u, E_{ab} u\rangle^2 = 4 e_2$. Together with the scalar noise $-v_t\dd W_0$ (which contributes $-\frac{1}{2}\sigma^2 c_3^2$ to $\dd\log\|v_t\|_2$ and zero to $\dd u_t$), the martingale term $\sigma c_3(-\dd W_0 + \sum_{a<b}\langle u_t, E_{ab} u_t\rangle\dd W_{ab})$ has bounded integrand and hence vanishes almost surely upon dividing by $t$. By Khasminskii's formula \cite{Kha67}, for any invariant probability measure $\pi_\sigma$ on $\RP^2$:
+  \begin{equation}\label{eq:khas-exact}
+    \Lambda_N^{\mathrm{It\hat{o}}}(\sigma)
+    = \int_{\RP^2} \left(c_3\langle u, (\tilde A - I_3)u\rangle + \sigma^2 c_3^2\Bigl(\frac{1}{2} - 4 e_2\Bigr)\right)\dd\pi_\sigma(u).
+  \end{equation}
+  (Indeed, $\frac{1}{2}\sum_{a<b}(\|E_{ab} u\|_2^2 - 2\langle u, E_{ab} u\rangle^2) - \frac{1}{2} = \frac{1}{2}(2 - 8e_2) - \frac{1}{2} = \frac{1}{2} - 4e_2$.)
+
+  To bound \eqref{eq:khas-exact} uniformly over all invariant measures, we evaluate the off-diagonal diffusion generator
+  \[
+    \mathcal L_{\mathrm{off}}(f)(u) = \frac{1}{2}\sum_{a<b} D^2(f \circ \pi)(u)[E_{ab} u, E_{ab} u] \qquad (\pi(v) = v/\|v\|_2)
+  \]
+  on $e_2(u^2) = P_4(v)/R(v)^2$, where $P_4(v) = v_1^2 v_2^2 + v_1^2 v_3^2 + v_2^2 v_3^2$ and $R(v) = v_1^2 + v_2^2 + v_3^2$. At $\|v\|_2 = 1$, letting $D_w$ denote directional differentiation along $w = E_{ab} u$:
+  \[
+    D_w^2\!\left(\frac{P_4}{R^2}\right) = D_w^2 P_4 - 4(D_w R)(D_w P_4) - 2 P_4(D_w^2 R) + 6 P_4(D_w R)^2.
+  \]
+  For $w = E_{12} u = (u_2, u_1, 0)\tp$, we have $D_w R = 4 u_1 u_2$, $D_w P_4 = 2 u_1 u_2(u_1^2 + u_2^2 + 2 u_3^2) = 2 u_1 u_2(1 + s_3)$, $D_w^2 R = 2(s_1 + s_2)$, and
+  \[
+    D_w^2 P_4 = 2(s_1^2 + s_2^2 + 4 s_1 s_2) + 2(s_1 + s_2) s_3 = 2(1 - s_3)^2 + 4 s_1 s_2 + 2(1 - s_3)s_3 = 2(1 - s_3) + 4 s_1 s_2.
+  \]
+  Summing over the three pairs $\{a, b\} \subset \{1, 2, 3\}$ gives
+  \begin{align*}
+    \sum_{a<b} D_w^2 P_4 &= 4 + 4 e_2, &
+    \sum_{a<b} (D_w R)(D_w P_4) &= 8(e_2 + 3 e_3), \\
+    \sum_{a<b} D_w^2 R &= 4, &
+    \sum_{a<b} (D_w R)^2 &= 16 e_2.
+  \end{align*}
+  Combining yields the exact polynomial identity
+  \[
+    \mathcal L_{\mathrm{off}}(e_2)
+    = \frac{1}{2}\Bigl((4 + 4 e_2) - 32(e_2 + 3 e_3) - 8 e_2 + 96 e_2^2\Bigr)
+    = 2 - 18 e_2 + 48 e_2^2 - 48 e_3.
+  \]
+  Now apply the stationarity identity $\int_{\RP^2} (\mathcal L_{\mathrm{det}} + \sigma^2 c_3^2 \mathcal L_{\mathrm{off}})(g)\dd\pi_\sigma = 0$ to the smooth test function $g(u) = -\frac{1}{2} e_2(u^2)$ on $\RP^2$, where $\mathcal L_{\mathrm{det}}$ is the deterministic drift generator on $\RP^2$. Adding this zero integral to \eqref{eq:khas-exact} gives
+  \[
+    \Lambda_N^{\mathrm{It\hat{o}}}(\sigma)
+    = \int_{\RP^2}\Bigl(c_3\langle u, (\tilde A - I_3)u\rangle - \tfrac{1}{2}\mathcal L_{\mathrm{det}}(e_2)\Bigr)\dd\pi_\sigma
+      + \sigma^2 c_3^2 \int_{\RP^2}\Bigl(\tfrac{1}{2} - 4 e_2 - \tfrac{1}{2}\mathcal L_{\mathrm{off}}(e_2)\Bigr)\dd\pi_\sigma.
+  \]
+  On the simplex $\Delta_2 = \{s_i \ge 0, \sum s_i = 1\}$, we have $e_2^2 - 3 e_3 = \frac{1}{2}\bigl((s_1s_2 - s_2s_3)^2 + (s_2s_3 - s_3s_1)^2 + (s_3s_1 - s_1s_2)^2\bigr) \ge 0$, so $24 e_3 \le 8 e_2^2$. Substituting $\mathcal L_{\mathrm{off}}(e_2)$ therefore yields pointwise everywhere on $\Delta_2$:
+  \[
+    \frac{1}{2} - 4 e_2 - \frac{1}{2}\mathcal L_{\mathrm{off}}(e_2)
+    = -\frac{1}{2} + 5 e_2 - 24 e_2^2 + 24 e_3
+    \le -\frac{1}{2} + 5 e_2 - 16 e_2^2
+    = -\frac{7}{64} - 16\left(e_2 - \frac{5}{32}\right)^2
+    \le -\frac{7}{64}.
+  \]
+  Since the deterministic vector field on $S^2$ is $X_0(u) = c_3(S_u\mathbf{1}_3 - S_u^2 u)$ ($S_u = \sum u_i$), we have $\|X_0(u)\|_2 = c_3\sqrt{S_u^2(3 - S_u^2)} \le \frac{3}{2} c_3$, while $(\nabla_{S^2} e_2)_i = 2 u_i(Q - s_i)$ ($Q := \sum_j s_j^2 \le 1$) satisfies $\|\nabla_{S^2} e_2\|_2^2 = 4\sum_i s_i(Q - s_i)^2 = 4(\sum_i s_i^3 - Q^2) \le 4 Q(1 - Q) \le 1$, so $|\mathcal L_{\mathrm{det}}(e_2)| \le \frac{3}{2} c_3$. Together with $\langle u, (\tilde A - I_3)u\rangle \in [-2, 1]$ and $c_3^2 = \frac{1}{6}$, the variational constant
+  \[
+    C_0 := \sup_{u \in S^2}\Bigl(c_3\langle u, (\tilde A - I_3)u\rangle - \tfrac{1}{2}\mathcal L_{\mathrm{det}}(e_2)\Bigr) \le \frac{7}{4} c_3
+  \]
+  yields \eqref{eq:khas-bound}: $\Lambda_N^{\mathrm{It\hat{o}}}(\sigma) \le C_0 - \frac{7}{384}\sigma^2 \to -\infty$.
+
+  For the formal small-$\sigma$ APW expansion \cite{APW86}, expand $\pi_\sigma$ around the unstable eigenvector $u_1 = (1, 1, 1)\tp/\sqrt{3}$ of $c_3(\tilde A - I_3)$ (the attracting equilibrium of the projected deterministic flow on $\RP^2$, choosing the representative with $\langle u, u_1\rangle \ge 0$): at $u_1$, $e_2(u_1^2) = \frac{1}{3}$ and $\nabla_{S^2} e_2(u_1) = 0$ (so $e_2$ fluctuations enter $\sigma^2 c_3^2(\frac{1}{2} - 4 e_2)$ only at $O(\sigma^4)$), the restoring gap on $u_1^\perp$ is $\Delta = 3c_3$, and the projected diffusion $\sigma c_3\sum_{a<b}(E_{ab} u_1 - \frac{2}{3}u_1)\dd W_{ab}$ has isotropic tangential variance $\frac{1}{3}\sigma^2 c_3^2$ per orthogonal direction, giving $\E[\|u - u_1\|^2] = \frac{2 \cdot \frac{1}{3}\sigma^2 c_3^2}{2 \cdot 3 c_3} + O(\sigma^4) = \frac{1}{9}\sigma^2 c_3 + O(\sigma^4)$ and hence $\Lambda_N^{\mathrm{It\hat{o}}}(\sigma) = c_3 + \sigma^2 c_3^2(\frac{1}{2} - \frac{4}{3}) - 3 c_3 \cdot \frac{1}{9}\sigma^2 c_3 + O(\sigma^4) = c_3 - \frac{7}{36}\sigma^2 + O(\sigma^4)$.
+\end{enumerate}
+Finally, when all three block exponents are strictly negative, $\Lambda_N^{\mathrm{It\hat{o}}}(\sigma) < 0$ implies $\sigma > 0$, so unique ergodicity on compact $\RP^2$ holds. By differentiability at $p = 0$ of the moment Lyapunov function $g(p) = \lim_{t\to\infty} t^{-1}\log\E[\|v_t\|^p]$ and strict positivity of its Perron--Frobenius eigenfunction on $\RP^2$ \cite{Arn98}, each normal block admits uniform-in-$u_0$ exponential decay $\E[\|v_t\|^p] \le C e^{-\alpha t}\|v_0\|^p$ for small $p \in (0, 1)$, and the scalar geometric Brownian motions $H_A, H_{ab}$ likewise decay in $L^p$ for all small $p > 0$. Taking a common $p \in (0, 1)$ and $\alpha > 0$, subadditivity and H\"older's inequality yield $\E[\|\Phi_t H\|^p] \le C' e^{-\alpha t}\|H\|^p$ for the full invertible linear flow $\Phi_t$ on $T_{Z_\tri}\Sph_n$. For $T > 0$ sufficiently large, $V(H) := \int_0^T \E[\|\Phi_t H\|^p]\dd t$ is smooth on $T_{Z_\tri}\Sph_n \setminus \{0\}$ (by invertibility and finite moments of $\|\Phi_t\|, \|\Phi_t^{-1}\|$ on $[0, T]$), positive-homogeneous of degree $p$ (so $V(H) \asymp \|H\|^p$, $\|\nabla V\| = O(\|H\|^{p-1})$, and $\|D^2 V\| = O(\|H\|^{p-2})$), and satisfies $\mathcal L_{\mathrm{lin}} V(H) = \E[\|\Phi_T H\|^p] - \|H\|^p \le -\frac{1}{2}\|H\|^p$. Transferring $V$ to a coordinate chart on $\Sph_n$ around $Z_\tri$, smooth $O(\|H\|^2)$ nonlinear remainders in drift and diffusion produce $O(\|H\|^{p+1}) = o(\|H\|^p)$ error in $\mathcal L V$, so $V$ is a strict local stochastic Lyapunov function and $Z_\tri$ is locally exponentially stable in probability \cite{Kha12}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ito-strat-three-phase}]
+For (1), converting the It\^o-projected SDE \eqref{eq:ito-sde} on $\Sph_n$ into Stratonovich form subtracts $\frac{\sigma^2}{2}\sum_\tau DV_\tau(Z)[V_\tau(Z)]$. Differentiating $\langle Z, V_\tau(Z)\rangle = 0$ along $V_\tau$ gives $\langle Z, DV_\tau(Z)[V_\tau(Z)]\rangle = -\|V_\tau(Z)\|_F^2$, so the normal part cancels the radial It\^o projection $-\frac{\sigma^2}{2}\sum_\tau \|V_\tau\|_F^2 Z$ identically. Because each $V_\tau = \nabla_{\Sph} F_\tau$ is a Riemannian gradient field on $\Sph_n$, its covariant Hessian $\nabla^{\Sph} V_\tau = \operatorname{Hess}_{\Sph} F_\tau$ is symmetric on $T_Z\Sph_n$, so for every $H \in T_Z\Sph_n$:
+\[
+  \bigl\langle H,\, (DV_\tau(Z)[V_\tau(Z)])_{\mathrm{tang}}\bigr\rangle
+  = \bigl\langle H,\, \nabla^{\Sph}_{V_\tau} V_\tau\bigr\rangle
+  = \bigl\langle V_\tau,\, \nabla^{\Sph}_H V_\tau\bigr\rangle
+  = \frac{1}{2} H\bigl(\|V_\tau\|_F^2\bigr)
+  = \left\langle H,\, \frac{1}{2}\nabla_{\Sph}\|V_\tau\|_F^2\right\rangle.
+\]
+Summing over $\tau$ gives $\nabla_{\Sph} F - \frac{\sigma^2}{2}\sum_\tau (DV_\tau[V_\tau])_{\mathrm{tang}} = \nabla_{\Sph} F_{\mathrm{eff}}$, proving \eqref{eq:feff}.
+
+For (2), converting the pure Stratonovich normal cocycle $\dd v_t = c_3(\tilde A - I_3)v_t\dd t + \sigma c_3(-v_t\circ\dd W_0 + \sum_{a<b} E_{ab} v_t\circ\dd W_{ab})$ into It\^o form adds $\frac{1}{2}\sigma^2 c_3^2\bigl((-I_3)^2 + \sum_{a<b} E_{ab}^2\bigr) v_t\dd t = \frac{1}{2}\sigma^2 c_3^2 (3 I_3) v_t\dd t = \frac{1}{4}\sigma^2 v_t\dd t$, which shifts the radial growth rate by $+\frac{1}{4}\sigma^2$ without changing the angular diffusion on $\RP^2$. Hence $\Lambda_N^{\mathrm{Strat}}(\sigma) = \Lambda_N^{\mathrm{It\hat{o}}}(\sigma) + \frac{1}{4}\sigma^2$ and $\Lambda_T^{\mathrm{Strat}}(3, \sigma) = -2c_3 - \frac{1}{3}\sigma^2 + \frac{1}{3}\sigma^2 = -2c_3$. Combining with \eqref{eq:khas-exact}, since $\langle u, (\tilde A - I_3)u\rangle \ge -2$ and $\frac{1}{2} - 4 e_2 + \frac{3}{2} = 2 - 4 e_2 \ge \frac{2}{3}$ on $\Delta_2$ (as $e_2 \le \frac{1}{3}$), we obtain $\Lambda_N^{\mathrm{Strat}}(\sigma) \ge -2 c_3 + \frac{1}{9}\sigma^2 > 0$ for all $\sigma > 3^{1/2} 6^{1/4} \approx 2.7108$. The formal small-$\sigma$ expansion is $c_3 + (-\frac{7}{36} + \frac{1}{4})\sigma^2 + O(\sigma^4) = c_3 + \frac{1}{18}\sigma^2 + O(\sigma^4) > 0$.
+
+For (3), replacing $Z_\tri$ by $-Z_\tri$ negates the deterministic drift while leaving the diffusion matrices unchanged up to sign (hence identical quadratic variations). Thus $\Lambda_T^-(3, \sigma) = +2c_3 - \frac{\sigma^2}{3} < 0 \iff \sigma > 6^{1/4}$, $\Lambda_{\mathrm{iso}}^-(\sigma) = +c_3 - \frac{1}{12}\sigma^2 < 0 \iff \sigma > 24^{1/4}$ (for $n \ge 5$), and the same Khasminskii bound \eqref{eq:khas-bound} applies with $C_0^- := \sup_{u \in S^2}\bigl(-c_3\langle u, (\tilde A - I_3)u\rangle + \frac{1}{2}\mathcal L_{\mathrm{det}}(e_2)\bigr) \le \frac{11}{4} c_3$, forcing $\Lambda_N^-(\sigma) < 0$ for all $\sigma > \sqrt{384 C_0^-/7}$ (which automatically exceeds $24^{1/4}$ since $C_0^- \ge 2c_3$). The same $p$-th moment Lyapunov function argument as in Theorem~\ref{thm:ito-sde-collapse} yields local exponential stability in probability.
+\end{proof}
+
+\section{Discrete Bernoulli-masked collapse and extensions}\label{sec:discrete-proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:discrete-bernoulli-collapse}]
+For (1), at $Z_\tri = Z_{\mathbf{1}_3} \oplus 0_{n-3}$, only $\tau_0 = \{1, 2, 3\}$ has $T_\tau(Z_\tri) \ne 0$, giving $M_t(Z_\tri) = c_3 B_0^{(t)} Z_\tri$ and $\tr(Z_\tri M_t(Z_\tri)) = c_3 B_0^{(t)}$, so $F_t(Z_\tri) := M_t(Z_\tri) - \tr(Z_\tri M_t(Z_\tri)) Z_\tri \equiv 0$ identically. Because $F_t(Z_\tri) = 0$ and $DF_t(Z_\tri)[H] \in T_{Z_\tri}\Sph_n$, linearizing $\mathrm{unit}(Z + \eta F_t(Z))$ at $Z_\tri$ yields simply $H \mapsto H + \eta DF_t(Z_\tri)[H]$. On $H_A \in T_{Z_{\mathbf{1}_3}}\Sph_3$, $DM_t(Z_\tri)[H_A] = -c_3 B_0^{(t)} H_A$ and $D(\tr(Z M_t(Z)))|_{Z_\tri}[H_A] = 0$, so $H_A^{(t+1)} = (1 - 2\eta c_3 B_0^{(t)}) H_A^{(t)}$. Since $B_0^{(t)} = 1/p$ with probability $p$ and $0$ with probability $1 - p$, we obtain \eqref{eq:disc-lamT} directly.
+
+For (2), the linearization on the isolate--isolate edges gives $H_{ab}^{(t+1)} = (1 - \eta c_3 B_0^{(t)}) H_{ab}^{(t)}$ with exact exponent $p\log|1 - \frac{\eta}{p\sqrt{6}}|$, and on each isolated node $a \ge 4$ gives $v_{t+1} = G_t v_t$ with $G_t = (1 - \eta c_3 B_0^{(t)})I_3 + \eta c_3 \tilde B_t$. On $0 < \eta < p\sqrt{6}$, $|1 - \eta c_3 B_0^{(t)}| \le 1$; moreover $0 \le \tilde B_t \le \frac{1}{p}(J_3 - I_3)$ entrywise implies $|v\tp \tilde B_t v| \le |v|\tp \tilde B_t |v| \le \frac{1}{p}|v|\tp(J_3 - I_3)|v| \le \frac{2}{p}\|v\|_2^2$, so $\|\eta c_3 \tilde B_t\|_{\mathrm{op}} \le 2\eta/(p\sqrt{6}) < 2$ and $\|G_t\|_{\mathrm{op}} < 3$ for every realization. On the event $\{B_0^{(t)} = 1/p,\, \tilde B_t = 0\}$ (probability $q = p(1-p)^3$), $G_t = (1 - \frac{\eta}{p\sqrt{6}})I_3$. By submultiplicativity (Furstenberg--Kesten \cite{FK60}), $\Lambda_N(\eta, p) \le \E[\log\|G_t\|_{\mathrm{op}}] \le q\log|1 - \frac{\eta}{p\sqrt{6}}| + (1 - q)\log 3$, proving \eqref{eq:disc-lamN}.
+
+To deduce local exponential stability in probability on $(\eta_{\mathrm{bd}}(p), p\sqrt{6})$ without assuming invertibility of \eqref{eq:disc-tang}, let $L_t := D\varphi_t(Z_\tri)$ be the bounded-norm i.i.d.\ linearization on $T_{Z_\tri}\Sph_n$. On $(0, p\sqrt{6})$, every $G_t$ is entrywise nonnegative with strictly positive diagonal, so $G_{k-1}\cdots G_0 \mathbf{1}_3 > 0$ and $\|L_{k-1}\cdots L_0\|_{\mathrm{op}} > 0$ always. Even at the singular step size $\eta = \frac{1}{2}p\sqrt{6}$ (where $\Lambda_T = -\infty$), the tangential block has norm $1$ with probability $(1-p)^k$ and the normal block has norm $\le 3^k$, so $\E[\log\|L_{k-1}\cdots L_0\|_{\mathrm{op}}] \le (1-p)^k k\log 3 + \E[\log\|N_k\|_{\mathrm{op}}] = k(\Lambda_N + o(1)) < 0$ for sufficiently large $k \ge 1$. By boundedness of $\|L_t\|_{\mathrm{op}}$ and dominated convergence of $\frac{\dd}{\dd r}\E[\|L_{k-1}\cdots L_0\|_{\mathrm{op}}^r]|_{r=0} < 0$, there exists $r \in (0, 1]$ with $\theta := \E[\|L_{k-1}\cdots L_0\|_{\mathrm{op}}^r] < 1$. In local coordinates $x_t$ on $\Sph_n$ centered at $Z_\tri$, the $k$-step map satisfies $x_{t+k} = L_{t+k-1}\cdots L_t x_t + R_t(x_t)$ with $\|R_t(x)\| \le C\|x\|^2$ uniformly over all finitely many mask realizations on a ball $\{\|x\| \le \rho_1\}$. Setting $\delta_0 := \min\bigl(\rho_1, ((1-\theta)/(2C^r))^{1/r}\bigr)$ and using subadditivity $\|u + w\|^r \le \|u\|^r + \|w\|^r$ ($r \in (0, 1]$),
+\[
+  \E\bigl[\|x_{t+k}\|^r \mid \mathcal F_t\bigr] \le (\theta + C^r \|x_t\|^r)\|x_t\|^r \le \frac{1 + \theta}{2}\|x_t\|^r
+\]
+whenever $\|x_t\| \le \delta_0$. Thus $\|x_{mk}\|^r$ is a strict local supermartingale on $\{\|x\| \le \delta_0\}$, giving both $\sup_{m \ge 0}\|x_{mk}\| < \rho/K_{\mathrm{step}}^k$ and $\limsup_{m\to\infty} (mk)^{-1}\log\|x_{mk}\| < 0$ with probability $\ge 1 - \varepsilon$ for $\|x_0\|$ small, where $K_{\mathrm{step}} \ge 1$ is a uniform one-step Lipschitz constant for the finitely many smooth mask realizations; intermediate steps $mk + j$ ($0 \le j < k$) satisfy $\|x_{mk+j}\| \le K_{\mathrm{step}}^j \|x_{mk}\|$, bridging to all $t \ge 0$.
+
+For (3), at $Z_{\mathbf{1}_m} \oplus 0_1$ ($m = n - 1 \ge 3$, $c_m = (m(m-1))^{-1/2}$, $\lambda_0 = (m-2)c_m$), let $\lambda_t = \langle Z_{\mathbf{1}_m}, M_t(Z_{\mathbf{1}_m})\rangle$, $M_t^\perp = M_t(Z_{\mathbf{1}_m}) - \lambda_t Z_{\mathbf{1}_m}$, $\bar A = c_m(J_m - I_m)$, and $\xi_t = c_m \sum_{1\le a<b\le m} (B_{\{a,b,m+1\}}^{(t)} - 1) E_{ab}$ be the centered incident-triangle noise. Inside $K_m$, each of the $\binom{m}{3}$ triangles contributes $6 c_m^3$ to $\lambda_t$ and $6 c_m^4$ to $\|M_t\|_F^2$, so writing $v_p := \frac{1-p}{p}$:
+\[
+  \mathrm{Var}(\lambda_t) = \binom{m}{3}(6 c_m^3)^2 v_p = \frac{6(m-2)}{m^2(m-1)^2} v_p, \qquad
+  \E[\|M_t\|_F^2] - \lambda_0^2 = \binom{m}{3}(6 c_m^4) v_p = \frac{m-2}{m(m-1)} v_p.
+\]
+On the incident $\binom{m}{2}$ triangles, at $u_1 = \mathbf{1}_m/\sqrt{m}$ we have $\langle u_1, E_{ab} u_1\rangle = 2/m$ and $\|E_{ab} u_1\|_2^2 = 2/m$, yielding
+\[
+  \E[(u_1\tp \xi_t u_1)^2] = \binom{m}{2} c_m^2 \frac{4}{m^2} v_p = \frac{2}{m^2} v_p, \qquad
+  \E[\|\xi_t u_1\|_2^2] = \binom{m}{2} c_m^2 \frac{2}{m} v_p = \frac{1}{m} v_p.
+\]
+Hence the tangential noise variance on $u_1^\perp$ is $\E[\|\xi_t u_1\|_2^2] - \E[(u_1\tp \xi_t u_1)^2] = \frac{m-2}{m^2} v_p$. Since the deterministic restoring gap on $u_1^\perp$ is $\Delta = m c_m$, the stationary directional fluctuation $\delta_t = u_t - u_1$ satisfies $\E[\|\delta_t\|_2^2] = \frac{\eta v_p (m-2)}{2 m^2 \Delta} + O(\eta^2)$, contributing $-\eta\Delta\E[\|\delta_t\|_2^2] = -\frac{1}{2}\eta^2 v_p \frac{m-2}{m^2}$ to $\Lambda_{\mathrm{frozen}}$ (cross-terms between $\delta_t = O(\eta^{1/2})$ and the independent zero-mean noise $(\lambda_t - \lambda_0, \xi_t)$ vanish in expectation or enter at $O(\eta^{5/2})$). Adding the one-step variance at $u_1$—which for tangent-space Euler ($g_t = ((1 - \eta\lambda_t)I_m + \eta(\bar A + \xi_t))/\sqrt{1 + \eta^2\|M_t^\perp\|_F^2}$, using the orthogonality identity $\mathrm{Var}(\lambda_t) + \E[\|M_t^\perp\|_F^2] = \E[\|M_t\|_F^2] - \lambda_0^2$) contributes $\frac{1}{2}\eta^2\bigl(\E[\|\xi_t u_1\|_2^2] - 2\E[(u_1\tp \xi_t u_1)^2] - (\E[\|M_t\|_F^2] - \lambda_0^2)\bigr) = -\frac{1}{2}\eta^2 v_p\frac{3m-4}{m^2(m-1)}$, and for projective Euler ($g_t = (I_m + \eta(\bar A + \xi_t))/\sqrt{1 + 2\eta\lambda_t + \eta^2\|M_t\|_F^2}$) adds $+2\mathrm{Var}(\lambda_t)$ to give $-\frac{1}{2}\eta^2 v_p\frac{(m-4)(3m-7)}{m^2(m-1)^2}$—yields
+\begin{align*}
+  \kappa_{\mathrm{tang,tri}}(m) &= -\frac{3m-4}{m^2(m-1)} - \frac{m-2}{m^2} = -\frac{m^2-2}{m^2(m-1)}, \\
+  \kappa_{\mathrm{proj,tri}}(m) &= -\frac{(m-4)(3m-7)}{m^2(m-1)^2} - \frac{m-2}{m^2} = -\frac{m^3-m^2-14m+26}{m^2(m-1)^2}.
+\end{align*}
+Both numerators are strictly positive for $m \ge 3$ (writing $m = 3 + t$, $m^3 - m^2 - 14m + 26 = t^3 + 8t^2 + 7t + 2 > 0$). Heuristically, the seven-fold weaker $O(\eta^2)$ stabilization at $m = 3$ together with the fact that $Z_{\mathbf{1}_m}$ ($m \ge 4$) is not a stochastic fixed point under projective normalization explains why dynamic fluctuations inside the active clique prevent projective collapse in the nonlinear runs ($0/15$ from uniform random starts at each $n \in \{4, 5, 6\}$).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:incomplete-and-4cycle}]
+For (1), any triangle not contained in $G$ automatically satisfies $T_\tau(Z) = 0$ on $\Sph(G)$, so restricting \eqref{eq:ito-sde} and \eqref{eq:disc-tang} to $\Sph(G)$ simply retains the triangles of $G$. If $G$ contains a triangle $\tau_0 = \{1, 2, 3\}$, then $Z_{\tau_0} \in \Sph(G)$ satisfies $V_\tau(Z_{\tau_0}) = 0$ for every triangle $\tau$ of $G$, its tangential block on $\tau_0$ is identical to the complete-graph case, and every isolate--isolate edge $\{a,b\} \in E$ ($a, b \notin \tau_0$) decouples with the scalar exponent $-c_3 - \frac{1}{12}\sigma^2$ (continuous) or $p\log|1 - \frac{\eta}{p\sqrt{6}}|$ (discrete). For any $a \notin \tau_0$, let $d_a = |N_G(a) \cap \tau_0| \in \{0, 1, 2, 3\}$. If $d_a = 0$, $a$ has no normal variables. If $d_a = 1$, $a$ belongs to no triangle with $\tau_0$, so its single edge into $\tau_0$ obeys the scalar isolate--isolate equation. If $d_a = 2$ (say $N_G(a) \cap \tau_0 = \{1, 2\}$), the sole incident triangle $\{1, 2, a\}$ yields the $2 \times 2$ block with deterministic drift $c_3(E_{12} - I_2)$ and diffusions $-\sigma c_3 I_2\dd W_0 + \sigma c_3 E_{12}\dd W_{12}$, which is simultaneously diagonalized by $e_\pm = (1, \pm 1)\tp/\sqrt{2}$: on $e_+$, the deterministic drift vanishes and the diffusion is $\sigma c_3(\dd W_{12} - \dd W_0)$ (variance $2\sigma^2 c_3^2 = \frac{1}{3}\sigma^2$), giving exact exponent $-\frac{1}{6}\sigma^2 < 0$ for all $\sigma > 0$; on $e_-$, the exponent is $-2c_3 - \frac{1}{6}\sigma^2 < -\frac{1}{6}\sigma^2$. (Notably, deleting $E_{12}$ to pass from $d_a = 2$ to $d_a = 1$ weakens contraction for $\sigma > 24^{1/4}$.) In discrete time at $d_a = 2$, $G_t e_+ = (1 + \eta c_3(B_{12}^{(t)} - B_0^{(t)})) e_+$ takes value $1$ with probability $p^2 + (1-p)^2$ and $1 \pm \frac{\eta}{p\sqrt{6}}$ each with probability $p(1-p)$, giving exact exponent $p(1-p)\log|1 - \frac{\eta^2}{6p^2}| < 0$ on $(0, p\sqrt{6})$ (and $e_+$ never vanishes, so $L_{k-1}\cdots L_0 \ne 0$ even at $\eta = \frac{1}{2}p\sqrt{6}$). On $e_-$, writing $\alpha := \frac{\eta}{p\sqrt{6}} \in (0, 1)$, the multiplier $1 - \alpha(\mathbf{1}_{12} + \mathbf{1}_0)$ satisfies $|1 - \alpha(\mathbf{1}_{12} + \mathbf{1}_0)| \le |1 + \alpha(\mathbf{1}_{12} - \mathbf{1}_0)|$ in all four mask outcomes (strictly whenever $\mathbf{1}_{12} = 1$), so $\Lambda_{e_-} < \Lambda_{e_+}$. If $d_a = 3$, the block is identical to the complete-graph block of Theorems~\ref{thm:ito-sde-collapse} and~\ref{thm:discrete-bernoulli-collapse}. The same $p$-th moment Lyapunov function (continuous) and $r$-th moment supermartingale (discrete, which handles the singular case $\eta = \frac{1}{2}p\sqrt{6}$ directly) establish local exponential stability in probability.
+
+For (2), on $\R^{n\times n}_{\mathrm{zero\text{-}diag}}$, the $1$-dimensional cyclic skew-symmetric mode $S_3 = \begin{psmallmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{psmallmatrix}/\sqrt{6}$ on $\{1,2,3\}$ satisfies $J_3 S_3 = S_3 J_3 = 0$, hence $\off(Z_{\mathbf{1}_3} S_3 + S_3 Z_{\mathbf{1}_3}) = -2 c_3 S_3$ and $\tr(Z_{\mathbf{1}_3}\tp S_3) = 0$. Therefore $S_3^{(t+1)} = (1 - 3\eta c_3 B_0^{(t)}) S_3^{(t)}$, giving $\Lambda_{T,\mathrm{skew}} = p\log|1 - \frac{3\eta}{p\sqrt{6}}| > 0$ on $(\frac{2}{3}p\sqrt{6}, p\sqrt{6})$. Nonlinear instability follows immediately because the $1$-dimensional circulant circle $\{x Z_\tri + y S_3 : x^2 + y^2 = 1\} \subset \Sph_n^{\mathrm{asym}}$ is exactly invariant under the nonlinear map for every mask realization ($M_t(X)_{12} = B_0^{(t)} c_3^2(x - y)^2$ and $M_t(X)_{21} = B_0^{(t)} c_3^2(x + y)^2$), reducing instability to an exact $1$-dimensional i.i.d.\ random map at $y = 0$ with positive Lyapunov exponent $\Lambda_{T,\mathrm{skew}} > 0$. The other two skew modes on $K_3$ satisfy $S_{12} + S_{23} + S_{31} = 0$, giving $\off(Z_{\mathbf{1}_3} S + S Z_{\mathbf{1}_3}) = +c_3 S$ and exact multiplier $1$ for all $B_0^{(t)}$ (reflecting the diagonal similarity symmetry $X \mapsto DXD^{-1}$). By contrast, in the continuous-time asymmetric It\^o-projected SDE $\dd X_t = (\off(X_t^2) - \tr(X_t\tp \off(X_t^2))X_t)\dd t + \sigma\sum_\tau V_\tau^{\mathrm{asym}}(X_t)\dd W_\tau - \frac{\sigma^2}{2}\sum_\tau \|V_\tau^{\mathrm{asym}}\|_F^2 X_t\dd t$ (where $V_\tau^{\mathrm{asym}}(X)$ is the tangent projection of the $6$-ordered-pair contribution of triangle $\tau$ to $\off(X^2)$), the cyclic skew mode has exponent $-3c_3 - \frac{3}{4}\sigma^2 < 0$ (while the other two skew modes remain neutral), so the cyclic-skew instability is specifically a discrete-time effect.
+
+For (3), let $Z_4 = Z_{\mathbf{1}_4} \oplus 0_{n-4}$ with $c_4 = 1/\sqrt{12}$. Each $4$-subset $S \ne \{1,2,3,4\}$ contains at least one vertex $a \ge 5$ whose incident edges vanish at $Z_4$, so $T_S(Z_4) = \nabla_{\Sym_0} F_{4,S}(Z_4) = 0$. On $S_0 = \{1,2,3,4\}$, each of the $6$ edges lies in $2$ of the $3$ Hamiltonian $4$-cycles, so with the prefactor $2$ in $F_4$, $(T_{S_0}(Z_4))_{ij} = \frac{1}{2}\partial_{Z_{ij}} F_{4,S_0}(Z_4) = 2 c_4^3 = \frac{1}{6} c_4$ and $\lambda_0 = \langle Z_4, T_{S_0}(Z_4)\rangle = \frac{1}{6}$, making $Z_4$ an exact stochastic fixed point. On the $5$-dimensional tangent space $T_{Z_{\mathbf{1}_4}}\Sph_4$, linearizing $T_{S_0}$ yields $(DT_{S_0}(Z_4)[H])_{ij} = \frac{1}{12}(H_{\bar i\bar j} - H_{ij})$ (where $\{\bar i, \bar j\}$ is the edge opposite $\{i, j\}$ in $K_4$); subtracting $\lambda_0 = \frac{1}{6}$ gives eigenvalues $-\frac{1}{3}$ with multiplicity $3$ (the anti-paired modes $H_{ij} = -H_{\bar i\bar j}$, exponent $p\log|1 - \frac{\eta}{3p}|$) and $-\frac{1}{6}$ with multiplicity $2$ (the trace-zero paired modes $H_{ij} = +H_{\bar i\bar j}$, exponent $p\log|1 - \frac{\eta}{6p}|$). Both are strictly negative on $(0, 6p)$, with the paired mode larger on $(0, 4p)$ and the anti-paired mode larger on $[4p, 6p)$. The $\binom{n-4}{2}$ isolate--isolate edges obey $H_{ab}^{(t+1)} = (1 - \frac{\eta}{6}B_0^{(t)}) H_{ab}^{(t)}$ with exponent $p\log|1 - \frac{\eta}{6p}| < 0$. On each isolated node $a \ge 5$, $S_0$ contributes $(1 - \frac{\eta}{6} B_0^{(t)})I_4$, while each of the $4$ subsets $\{i, j, k, a\}$ contributes $\frac{\eta}{12} B_{\{i,j,k,a\}}^{(t)}(v_j + v_k)$ to entry $i$ (since each edge $\{i, a\}$ lies in $2$ Hamiltonian $4$-cycles of $\{i,j,k,a\}$, each multiplying $c_4^2 = \frac{1}{12}$). Thus $0 \le G_t^{\mathrm{off}} \le \frac{\eta}{6p}(J_4 - I_4)$ entrywise, giving $\|G_t\|_{\mathrm{op}} \le 1 + \frac{\eta}{2p} < 4$ on $(0, 6p)$, while the event $\{B_0^{(t)} = 1/p, \text{ all } 4 \text{ incident } B_S^{(t)} = 0\}$ has probability $q_4 := p(1-p)^4$ and gives $G_t = (1 - \frac{\eta}{6p})I_4$, yielding $\Lambda_N(\eta, p) \le q_4\log|1 - \frac{\eta}{6p}| + (1 - q_4)\log 4 < 0$ on $\bigl(6p(1 - 4^{-(1-q_4)/q_4}),\, 6p\bigr)$. The same $r$-th moment supermartingale argument as in Theorem~\ref{thm:discrete-bernoulli-collapse}(2) establishes local exponential stability in probability on this open window.
+\end{proof}
+
+\section{Discussion and open problems}\label{sec:discussion}
+
+Our theorems establish \emph{local} stochastic attractiveness of single-triangle isolate states $\pm Z_\tri$ (and $Z_{\mathbf{1}_4} \oplus 0_{n-4}$ for $4$-cycle balance), whereas the nonlinear simulations in Table~\ref{tab:numerics} exhibit $100\%$ empirical collapse from uniform random starts in the tested attracting regimes (and directly from full structural balance $Z_{\mathbf{1}_n}$ in discrete time). Closing the gap from local to global almost-sure collapse raises four natural problems:
+\begin{enumerate}
+  \item \emph{Global absorption and non-triangle common zeros:} On $\Sph_n$, the common zero set $\bigcap_\tau \{V_\tau(Z) = 0\}$ also contains matching-supported matrices (having no pair of incident edges, so every $T_\tau$ and $DT_\tau$ vanishes identically). Determining whether matching-supported states are globally repelling (or zero-probability traps) and ruling out intermediate-clique attractors $Z_{\mathbf{1}_k} \oplus 0_{n-k}$ ($4 \le k < n$) are the main obstacles to a global collapse theorem.
+  \item \emph{Tightness of explicit thresholds:} Both computer-free contraction bounds are conservative relative to numerical thresholds: in continuous time $\sqrt{384 c_3/7} \approx 4.73$ (and the strictly computer-free bound $\sqrt{384\cdot\frac{7}{4}c_3/7} \approx 6.26$) versus $\sigma_c^+ \approx 1.419$, and in discrete time at $p = 0.2$ the explicit bound gives $\eta_{\mathrm{bd}}(0.2) \approx 0.489866$ versus $p\sqrt{6} \approx 0.489898$ (and $6p(1 - 4^{-(1-q_4)/q_4}) \approx 1.1999998$ vs.\ $6p = 1.20$ for $F_4$, where $q_4 = p(1-p)^4$), whereas nonlinear collapse already succeeds at $\eta = 0.48$ and the linearized $4$-cycle normal exponent is already negative at $\eta = 1.176$ (Table~\ref{tab:numerics}). Sharpening the Khasminskii test function and proving monotonicity/uniqueness of the zero crossings $\sigma_c^\pm$ remain open.
+  \item \emph{Pure Stratonovich asymptotics:} Proposition~\ref{prop:ito-strat-three-phase}(2) proves $\Lambda_N^{\mathrm{Strat}}(\sigma) > 0$ for $\sigma > 3^{1/2}6^{1/4}$, while numerics suggest $\Lambda_N^{\mathrm{Strat}}(\sigma) > 0$ for all $\sigma \ge 0$ and $\Lambda_N^{\mathrm{Strat}}(\sigma)/\sigma^2 \approx 0.163$ at $\sigma = 20$ (whether the $\sigma \to \infty$ limit equals $\frac{1}{6}$, i.e.\ $\int_{\RP^2} e_2\,\dd\pi_\infty = \frac{1}{4}$, or lies slightly below $\frac{1}{6}$ remains open). Proving both analytically would complete the It\^o-versus-Stratonovich dichotomy.
+  \item \emph{Rigorous APW remainders:} Turning the formal $O(\sigma^4)$ and $O(\eta^3)$ APW expansions in Theorems~\ref{thm:ito-sde-collapse} and~\ref{thm:discrete-bernoulli-collapse} into rigorous asymptotic theorems requires controlling the small-noise concentration of $\pi_\sigma$ away from the deterministically repelling great circle $u_1^\perp$.
+\end{enumerate}
+
+\appendix
+\section*{Computational verification}
+
+All theorems, propositions, and corollaries are proved analytically in the text, with numerical estimates and nonlinear collapse trials summarized in Table~\ref{tab:numerics}. Independent checks are implemented in \texttt{verification/verify.py} (where the nonlinear It\^o SDE step uses tangent-space Euler--Maruyama followed by radial projection $\mathrm{unit}(Y)$, enforcing the It\^o radial correction $-\frac{\sigma^2}{2}\sum_\tau \|V_\tau\|_F^2 Z_t\dd t$ up to zero-mean $O(\dd t)$ quadratic-variation fluctuations) and documented in \texttt{verification/README.md}. Replay from the paper root with:
+\begin{center}
+  {\small\texttt{uv run --no-project --with numpy python verification/verify.py}}
+\end{center}
+The evidence manifest \texttt{verification/MANIFEST.sha256} (excluding this manuscript and its PDF) has SHA-256 digest:
+\begin{center}
+  {\small\texttt{8120b69a99a06f0d2a7a63554010276838835b59b3961c749a95ec082ac897c5}}
+\end{center}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of numerical estimates and nonlinear collapse checks in \texttt{verification/verify.py} ($W_5 := K_1 + C_5$, $6$ vertices).}
+\label{tab:numerics}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{4.3cm}p{4.9cm}p{6.1cm}@{}}
+\toprule
+Quantity / Experiment & Parameters & Verified Result \\
+\midrule
+It\^o APW slope $(\Lambda_N^{\mathrm{It\hat{o}}}(\sigma) - c_3)/\sigma^2$ & $\sigma = 0.2$, $M = 1000$, $\dd t = 0.002$ & $-0.197$ (exact $-\frac{7}{36} \approx -0.1944$) \\
+Balanced threshold $\sigma_c^+$ & $M = 2000$, $\dd t = 0.002$ & $\sigma_c^+ \approx 1.419$; bracketed in $(1.40, 1.45)$ \\
+Anti-balanced threshold $\sigma_c^-$ & $M = 2000$, $\dd t = 0.002$ & $\sigma_c^- \approx 2.603$; bracketed in $(2.55, 2.66)$ \\
+Pure Stratonovich $\Lambda_N^{\mathrm{Strat}}(\sigma)$ & $\sigma \in \{0.5, 1, 1.5, 2, 3\}$; $\sigma=20$ ($\dd t=10^{-4}$) & $> 0.3$ on $\{0.5,\dots,3\}$; $\Lambda_N^{\mathrm{Strat}}(20)/20^2 = 0.163$ \\
+Nonlinear It\^o SDE ($n = 4, 5, 6$, rand.\ starts) & $\sigma=1.0$ ($\dd t=.004, T=15$); $2.3$ ($\dd t=.002, T=60$); $4.0$ ($\dd t=.002, T=40$) & $0/10$ ($1.0$); $10/10$ $+Z_\tri$ ($2.3$); $10/10$ $\pm Z_\tri$ ($4.0$, both signs; tol $10^{-3}$) \\
+Discrete tangent vs.\ projective & $n = 4, 5, 6$, $p = 0.2$, $\eta = 0.48$, $3000$ steps & $10/10$ rand.\ \& bal.\ $+Z_\tri$; $0/15$ proj.\ rand.\ (each $n$; tol $10^{-4}$) \\
+Incomplete ($K_4 - e, W_5, K_5 - e$) & $p = 0.2$, $\eta = 0.45$, $3000$ steps, $10$ trials & $10/10$ genuine $+Z_\tri$ on each graph; $d_a=2$ exact \\
+Asymmetric discrete ($n = 4$) & $p = 0.2$, $\eta = 0.48$, $3000$ steps, $10$ trials & skew mult.\ $1 - \frac{3\eta}{p\sqrt{6}}$; $0/10$ collapse \\
+$4$-cycle $K_4$ ($n = 5$) & $p = 0.2$, $\eta = 1.176$ ($M = 500$ ensemble) & $\Lambda_T = -0.0082$, $\Lambda_N < 0$; eigs $-\frac{1}{3}$ ($\times 3$), $-\frac{1}{6}$ ($\times 2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{disclosure.tex}
+
+\begin{thebibliography}{13}
+
+\bibitem{Arn98}
+L.~Arnold, \emph{Random Dynamical Systems}, Springer Monographs in Mathematics, Springer, Berlin, 1998.
+
+\bibitem{APW86}
+L.~Arnold, G.~Papanicolaou, and V.~Wihstutz, Asymptotic analysis of the Lyapunov exponent and rotation number of the random oscillator and applications, \emph{SIAM J. Appl. Math.} \textbf{46} (1986), no.~3, 427--450.
+
+\bibitem{CKYG23}
+F.~Chen, D.~Kunin, A.~Yamamura, and S.~Ganguli, Stochastic collapse: how gradient noise attracts SGD dynamics towards simpler subnetworks, \emph{Advances in Neural Information Processing Systems} \textbf{36} (2023), \texttt{arXiv:2306.04251}.
+
+\bibitem{CFPB}
+P.~Cisneros-Velarde, N.~E.~Friedkin, A.~V.~Proskurnikov, and F.~Bullo, Structural balance via gradient flows over signed graphs, \emph{IEEE Trans. Automat. Control} \textbf{66} (2021), no.~7, 3169--3183.
+
+\bibitem{FK60}
+H.~Furstenberg and H.~Kesten, Products of random matrices, \emph{Ann. Math. Statist.} \textbf{31} (1960), no.~2, 457--469.
+
+\bibitem{Hor67}
+L.~H\"ormander, Hypoelliptic second order differential equations, \emph{Acta Math.} \textbf{119} (1967), 147--171.
+
+\bibitem{Kha67}
+R.~Z.~Khasminskii, Necessary and sufficient conditions for the asymptotic stability of linear stochastic systems, \emph{Theory Probab. Appl.} \textbf{12} (1967), no.~1, 144--147.
+
+\bibitem{Kha12}
+R.~Z.~Khasminskii, \emph{Stochastic Stability of Differential Equations}, 2nd ed., Stochastic Modelling and Applied Probability, vol.~66, Springer, Heidelberg, 2012.
+
+\bibitem{KGG}
+K.~Ku{\l}akowski, P.~Gawro\'nski, and P.~Gronek, The Heider balance: a continuous approach, \emph{Int. J. Mod. Phys. C} \textbf{16} (2005), no.~5, 707--716.
+
+\bibitem{MKKS}
+S.~A.~Marvel, J.~Kleinberg, R.~D.~Kleinberg, and S.~H.~Strogatz, Continuous-time model of structural balance, \emph{Proc. Natl. Acad. Sci. USA} \textbf{108} (2011), no.~5, 1771--1776.
+
+\bibitem{Rud26a}
+T.~Rudd, \emph{Almost Every Symmetric Start Reaches Structural Balance}, December 2026, DOI \texttt{10.5281/zenodo.25402666}.
+
+\bibitem{Rud26b}
+T.~Rudd, \emph{Periodic Orbits and Non-Convergence in Asymmetric Pure-Influence Structural Balance}, December 2026, DOI \texttt{10.5281/zenodo.25510250}.
+
+\bibitem{SV72}
+D.~W.~Stroock and S.~R.~S.~Varadhan, On the support of diffusion processes with applications to the strong maximum principle, in \emph{Proc. Sixth Berkeley Symp. Math. Statist. Probab.}, vol.~III, Univ. California Press, Berkeley, 1972, pp.~333--359.
+
+\end{thebibliography}
+
+\end{document}

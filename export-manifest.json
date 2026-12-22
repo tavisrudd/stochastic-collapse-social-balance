@@ -1,0 +1,129 @@
+{
+  "content_sha256": "793cbd750204ee99da3d24287a80263a9ba7816a5323a7acbde3cf428f9d9bf0",
+  "excluded_path_count": 0,
+  "excluded_release_outputs": [],
+  "excluded_symlinks": [],
+  "files": [
+    {
+      "bytes": 108,
+      "mode": "100644",
+      "path": ".gitignore",
+      "role": "export-support",
+      "sha256": "8aec252fe1e8e2a04924eeac30581deea8368b151c9e82d6601a1d6393be8b27",
+      "source_blob": null
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": ".nojekyll",
+      "role": "export-support",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_blob": null
+    },
+    {
+      "bytes": 1989,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "c789522a64271a5ad344fc37cc590f2e6b47f56341869e7853009b9e3e24a2c8",
+      "source_blob": "dd5b611e13edbe4bb7bbe322fd261b4432e5d12e"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "LICENSE",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55bd30dbbfb4a62d77bfd74a183e68ac3fa392c12802e0b56ad02613b9248d7c",
+      "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
+    },
+    {
+      "bytes": 468,
+      "mode": "100644",
+      "path": "Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "68228a387e612610d00f1b87c09c9e2125a0bbc7ab089cff8fabbb5051c839c5",
+      "source_blob": "f2baf7783442b903bf1ad513a898e0ce159b5c8b"
+    },
+    {
+      "bytes": 442,
+      "mode": "100644",
+      "path": "PROVENANCE.md",
+      "role": "provenance",
+      "sha256": "f7e8de556b0b3a709faeeab9e4fa172bb3e9cdbd1107cf437082f0b3918c847c",
+      "source_blob": null
+    },
+    {
+      "bytes": 4076,
+      "mode": "100644",
+      "path": "README.md",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "33617201f128d4d241188cbfc673a7ba9225786696ad23f1102b6626e47c8c8f",
+      "source_blob": "3258485c8aac2c4c27c344d64d3473bf356e74b3"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "disclosure.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "e22389ddb5f2e7b49c015686256860c1feaaea3248ef974eae0fa9bc87afdaf2",
+      "source_blob": "87846308856d7fe1d57cc1c5decb50f33e04d16b"
+    },
+    {
+      "bytes": 609386,
+      "mode": "100644",
+      "path": "main.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "0b1e93b036e078e9c25236f9ffa4f70b6cb46c5423f159e3f7f0cbd5029645b8",
+      "source_blob": "e38aced4ccaa6dac45ec6efe9c7450ecda2cc4bf"
+    },
+    {
+      "bytes": 65418,
+      "mode": "100644",
+      "path": "main.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "e5c869080c64a5ca70ad4569c3aaea2eab4105d77d071a39cb6517be2bc79d8b",
+      "source_blob": "6d7086ea14f0c4d3c6acf321465076eb8ad7689d"
+    },
+    {
+      "bytes": 152,
+      "mode": "100644",
+      "path": "verification/MANIFEST.sha256",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "8120b69a99a06f0d2a7a63554010276838835b59b3961c749a95ec082ac897c5",
+      "source_blob": "06f0740d5487bc94222731b9496ad57c26bf779d"
+    },
+    {
+      "bytes": 3171,
+      "mode": "100644",
+      "path": "verification/README.md",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "83b26b8c7c40453537e45a60e67bec71a2f3db395d7a53bdb51b678c641913ee",
+      "source_blob": "d58332e35cb9b439f433533e18794ea6abac558f"
+    },
+    {
+      "bytes": 26002,
+      "mode": "100644",
+      "path": "verification/verify.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "c38b03e9b75c9b80270fc1f5c274e81464ec998d6a17e8e55bd152765f8d3796",
+      "source_blob": "cd8e513bff948ad0349a4e1cee064ee9b0fad4c1"
+    }
+  ],
+  "github": "tavisrudd/stochastic-collapse-social-balance",
+  "main_sources": [
+    "main.tex"
+  ],
+  "manifest_self_excluded": true,
+  "repository": "stochastic-collapse-social-balance",
+  "schema_version": 1
+}

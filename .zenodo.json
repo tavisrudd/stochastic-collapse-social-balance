@@ -1,0 +1,21 @@
+{
+  "title": "Stochastic Collapse into Social Isolates in Structural Balance Dynamics",
+  "description": "In the deterministic normalized pure-influence structural balance flow Z' = off(Z^2) - tr(Z^3) Z on the unit Frobenius sphere S_n subset Sym_0(n) (n >= 4), almost every start reaches two-faction structural balance while isolated-node submanifolds contain only unstable saddles. We prove that independent multiplicative triad noise reverses this local stability and turns every balanced single-triangle isolate state Z_tri = E Z_{1_3} E (+) 0_{n-3} (n - 3 social isolates) into a strict local stochastic attractor, driving 100% empirical collapse from generic starts in tested attracting regimes. In continuous time, we prove a computer-free Khasminskii upper bound Lambda_N^{Ito}(sigma) <= C_0 - (7/384) sigma^2 -> -infinity for the Ito-projected triad-noise SDE (numerical threshold sigma_c^+ approx 1.419), derive its exact Stratonovich effective potential F_eff(Z) = (1/3) tr(Z^3) - (sigma^2/4) sum ||V_tau(Z)||_F^2, and show that anti-balanced triangles -Z_tri also stabilize at large sigma (numerically above sigma_c^- approx 2.603, contrasting with pure Stratonovich noise). In discrete time, we prove local stochastic attraction under tangent-space stochastic Euler with i.i.d. triangle-symmetric Bernoulli masking on (eta_bd(p), p*sqrt(6)) (100% empirical collapse even from full structural balance Z_{1_n} vs 0/15 projective collapse), classify incomplete graphs by vertex degree d_a in {0,1,2,3}, prove a discrete asymmetric cyclic-skew obstruction, and generalize to 4-tuple-masked 4-cycle balance.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "structural balance",
+    "stochastic collapse",
+    "stochastic differential equations",
+    "Lyapunov exponents",
+    "Khasminskii formula",
+    "signed networks",
+    "Ito vs Stratonovich"
+  ]
+}
